@@ -1,0 +1,421 @@
+.gulabi-patrika-root{
+  all:initial;
+  display:block;
+  --maroon:#6b1f2a;--maroon-deep:#3a0912;--maroon-mid:#550b1d;
+  --gold:#c9952e;--gold-bright:#f2c96e;--gold-soft:#ffe9b0;
+  --cream:#fdfaf4;--parchment:#f9f2e4;--sand:#eadaaf;
+  --ink:#5a2e28;--muted:#6e5046;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --script:'Great Vibes',cursive;
+  --disp:'Yatra One','Tiro Devanagari Hindi',Georgia,serif;
+  --hindi:'Tiro Devanagari Hindi',serif;
+  --cinzel:'Cinzel',Georgia,serif;
+  --damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Crect width='140' height='140' fill='%23fdfaf4'/%3E%3Cg fill='none' stroke='%23efe3cd' stroke-width='1.3' opacity='.85'%3E%3Cpath d='M70 10C58 26 52 44 70 60C88 44 82 26 70 10Z'/%3E%3Cpath d='M70 80C58 96 52 114 70 130C88 114 82 96 70 80Z'/%3E%3Cpath d='M10 70C26 58 44 52 60 70C44 88 26 82 10 70Z'/%3E%3Cpath d='M80 70C96 58 114 52 130 70C114 88 96 82 80 70Z'/%3E%3Ccircle cx='70' cy='70' r='9'/%3E%3Cpath d='M25 25Q45 20 50 40Q30 45 25 25ZM115 25Q95 20 90 40Q110 45 115 25ZM25 115Q45 120 50 100Q30 95 25 115ZM115 115Q95 120 90 100Q110 95 115 115Z'/%3E%3C/g%3E%3C/svg%3E");
+  --paisley:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' fill='%23550b1d'/%3E%3Cg fill='none' stroke='%2378172f' stroke-width='1.5'%3E%3Cpath d='M80 18C52 34 42 74 80 94C118 74 108 34 80 18Z'/%3E%3Cpath d='M80 34C64 46 60 66 80 78C100 66 96 46 80 34Z'/%3E%3Cpath d='M20 90C6 110 10 136 32 142C52 146 56 118 40 104C30 95 26 82 20 90Z'/%3E%3Cpath d='M140 90C154 110 150 136 128 142C108 146 104 118 120 104C130 95 134 82 140 90Z'/%3E%3Ccircle cx='80' cy='128' r='12'/%3E%3C/g%3E%3C/svg%3E");
+  --sand-relief:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='220' viewBox='0 0 120 220'%3E%3Cg fill='none' stroke='%23d8c49a' stroke-width='1.4' opacity='.75'%3E%3Cpath d='M60 220V25'/%3E%3Cpath d='M60 40C35 28 20 12 36 8C50 5 58 26 60 40ZM60 40C85 28 100 12 84 8C70 5 62 26 60 40Z'/%3E%3Cpath d='M60 85C28 70 10 48 28 42C44 37 56 64 60 85ZM60 85C92 70 110 48 92 42C76 37 64 64 60 85Z'/%3E%3Cpath d='M60 135C22 118 8 92 26 84C44 77 56 108 60 135ZM60 135C98 118 112 92 94 84C76 77 64 108 60 135Z'/%3E%3Cpath d='M60 185C28 172 14 148 32 140C48 134 57 160 60 185ZM60 185C92 172 106 148 88 140C72 134 63 160 60 185Z'/%3E%3Ccircle cx='60' cy='22' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  --marigold-strip:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='120' viewBox='0 0 72 120'%3E%3Crect width='72' height='120' fill='%23f6ebd6'/%3E%3Crect x='2' y='0' width='68' height='120' fill='none' stroke='%23d49b2d' stroke-width='2'/%3E%3Cpath d='M16 0v120M36 0v120M56 0v120' stroke='%23436e2c' stroke-width='2'/%3E%3Cg%3E%3Ccircle cx='16' cy='15' r='8' fill='%23ff9800'/%3E%3Ccircle cx='16' cy='45' r='8' fill='%23ffc107'/%3E%3Ccircle cx='16' cy='75' r='7.5' fill='%23d32f2f'/%3E%3Ccircle cx='16' cy='105' r='8' fill='%23ff9800'/%3E%3Ccircle cx='36' cy='28' r='9' fill='%23ffc107'/%3E%3Ccircle cx='36' cy='60' r='8.5' fill='%23ff9800'/%3E%3Ccircle cx='36' cy='92' r='9' fill='%23d32f2f'/%3E%3Ccircle cx='56' cy='15' r='8' fill='%23ffc107'/%3E%3Ccircle cx='56' cy='45' r='8' fill='%23d32f2f'/%3E%3Ccircle cx='56' cy='75' r='8' fill='%23ff9800'/%3E%3Ccircle cx='56' cy='105' r='8' fill='%23ffc107'/%3E%3C/g%3E%3C/svg%3E");
+  font-family:var(--serif);
+  font-size:18px;
+  line-height:1.5;
+  color:var(--ink);
+  background:var(--cream);
+  overflow-x:clip;
+}
+.gulabi-patrika-root *,.gulabi-patrika-root *:before,.gulabi-patrika-root *:after{box-sizing:border-box}
+.gulabi-patrika-root img,.gulabi-patrika-root svg{display:block;max-width:100%}
+.gulabi-patrika-root button{font:inherit;color:inherit}
+html:has(.gulabi-patrika-root.op-lock),html:has(.gulabi-patrika-root.op-lock) body{overflow:hidden}
+html:has(.gulabi-patrika-root.gp-lock),html:has(.gulabi-patrika-root.gp-lock) body{overflow:hidden}
+
+.gulabi-patrika-root .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.gulabi-patrika-root .rv.in{opacity:1;transform:none}
+
+/* ================= 1. WAX-SEAL ENVELOPE OPENING (00:10-00:19) ================= */
+.gulabi-patrika-root .op{position:fixed;inset:0;z-index:100;overflow:hidden;user-select:none;background:#26061c;transition:opacity .7s ease}
+.gulabi-patrika-root .op.fading{opacity:0;pointer-events:none}
+.gulabi-patrika-root .op-bg{position:absolute;inset:0;background:var(--op-bg) 50% 55%/cover no-repeat;filter:brightness(.55) saturate(1.35) hue-rotate(-24deg)}
+.gulabi-patrika-root .op-shade{position:absolute;inset:0;background:radial-gradient(85% 65% at 50% 45%,rgba(104,48,142,.22) 0%,rgba(66,10,56,.62) 60%,rgba(30,4,22,.82) 100%)}
+.gulabi-patrika-root .op-welcome{position:absolute;z-index:8;left:0;right:0;top:max(20px,3.2vh);margin:0;text-align:center;pointer-events:none;transition:opacity .45s ease,transform .6s ease}
+.gulabi-patrika-root .op-welcome.out{opacity:0;transform:translateY(-28px)}
+.gulabi-patrika-root .ow-script{display:block;font-family:var(--script);font-size:clamp(1.7rem,4.5vw,2.7rem);color:#ffe9b0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.gulabi-patrika-root .ow-city{display:inline-flex;gap:.06em;font-family:var(--disp);font-size:clamp(2.1rem,7vw,3.9rem);letter-spacing:.12em;color:#f7d578;text-shadow:0 4px 20px rgba(0,0,0,.65);text-transform:uppercase}
+.gulabi-patrika-root .ow-city span{display:inline-block;opacity:0;transform:translateY(-18px) rotateX(40deg);animation:gp-owin .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*70ms + 120ms)}
+.gulabi-patrika-root .ow-rule{display:flex;align-items:center;justify-content:center;gap:10px;width:min(240px,60vw);margin:6px auto 0}
+.gulabi-patrika-root .ow-rule i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#f2c96e,transparent)}
+.gulabi-patrika-root .ow-rule b{width:7px;height:7px;background:#f2c96e;transform:rotate(45deg)}
+@keyframes gp-owin{to{opacity:1;transform:none}}
+
+.gulabi-patrika-root .op-ep{position:absolute;margin:0;will-change:transform,opacity}
+.gulabi-patrika-root .op-back{border-radius:10px;background:linear-gradient(180deg,#3d0815,#5a1122 50%,#4b0c19);box-shadow:0 30px 65px rgba(8,0,3,.68);border:1.5px solid rgba(242,201,110,.38)}
+.gulabi-patrika-root .op-card{position:absolute;border-radius:12px;background:var(--damask);box-shadow:0 18px 46px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden;z-index:2;transform-origin:center center}
+.gulabi-patrika-root .op-card.reveal-front{z-index:11}
+.gulabi-patrika-root .op-frame{width:100%;height:100%;border:2px solid #d4a13e;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;text-align:center;color:var(--maroon);box-shadow:inset 0 0 0 4px rgba(201,149,46,.16)}
+.gulabi-patrika-root .op-frame small{font-family:var(--hindi);color:#a9761f;font-size:clamp(11px,1.8vw,16px)}
+.gulabi-patrika-root .op-frame strong{font-family:var(--disp);font-size:clamp(22px,4.8vw,40px);line-height:1.05;font-weight:400;color:var(--maroon)}
+.gulabi-patrika-root .op-frame em{font-style:italic;font-family:var(--serif);font-size:clamp(14px,2.4vw,20px);color:#5c7491;font-weight:600}
+.gulabi-patrika-root .op-frame .op-sub{font-family:var(--serif);color:var(--ink);font-size:clamp(13px,2vw,17px)}
+.gulabi-patrika-root .op-frame span{font-style:italic;color:var(--muted);font-size:clamp(12px,1.9vw,16px)}
+
+.gulabi-patrika-root .op-pocket{overflow:hidden;border-radius:0 0 10px 10px;pointer-events:none;z-index:3}
+.gulabi-patrika-root .op-pk{position:absolute;inset:0}
+.gulabi-patrika-root .op-pk i{position:absolute;inset:0;display:block}
+.gulabi-patrika-root .op-pk.l i{background:linear-gradient(135deg,#6f1729,#4f0e1c)}
+.gulabi-patrika-root .op-pk.r i{background:linear-gradient(225deg,#6f1729,#4f0e1c)}
+.gulabi-patrika-root .op-pk.b i{background:linear-gradient(180deg,#7c1d31,#54101d)}
+.gulabi-patrika-root .op-psvg{position:absolute;inset:0;width:100%;height:100%}
+.gulabi-patrika-root .op-to{position:absolute;left:12px;right:12px;text-align:center;color:#ffe9b0;z-index:3}
+.gulabi-patrika-root .op-to .k{display:block;font-style:italic;font-size:clamp(12px,2vw,15px);letter-spacing:.18em;text-transform:uppercase;opacity:.88}
+.gulabi-patrika-root .op-to .g{display:block;font-family:var(--disp);font-size:clamp(18px,3.4vw,27px);color:#fff7e6;text-shadow:0 2px 10px rgba(0,0,0,.45);margin:2px 0}
+.gulabi-patrika-root .op-to .i{display:block;font-size:clamp(12px,1.9vw,15px);font-style:italic;opacity:.9}
+
+.gulabi-patrika-root .op-flap{transform-origin:top center;transform-style:preserve-3d;perspective:900px;z-index:4;pointer-events:none}
+.gulabi-patrika-root .op-flap .face{position:absolute;inset:0;backface-visibility:hidden}
+.gulabi-patrika-root .op-flap .back{transform:rotateX(180deg)}
+.gulabi-patrika-root .op-fsvg{position:absolute;inset:0;width:100%;height:100%}
+
+.gulabi-patrika-root .op-seal{z-index:6;cursor:pointer;--sd:74px}
+.gulabi-patrika-root .op-seal .h{position:absolute;inset:0;overflow:hidden;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s}
+.gulabi-patrika-root .op-seal .h.l{clip-path:polygon(0 0,54% 0,48% 50%,53% 100%,0 100%)}
+.gulabi-patrika-root .op-seal .h.r{clip-path:polygon(54% 0,100% 0,100% 100%,53% 100%,48% 50%)}
+.gulabi-patrika-root .wax{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 32% 28%,#df3c5b 0%,#9e1633 55%,#5b0718 100%);box-shadow:0 8px 22px rgba(0,0,0,.55),inset 0 2px 4px rgba(255,210,210,.35),inset 0 -4px 8px rgba(40,0,10,.6);border:2px solid rgba(242,201,110,.7);color:#ffe9b0;font-family:var(--cinzel);font-size:calc(var(--sd)*.26);letter-spacing:.06em}
+.gulabi-patrika-root .wax i{font-style:normal;opacity:.7;margin:0 2px}
+.gulabi-patrika-root .op-seal .crack{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .2s}
+.gulabi-patrika-root .op-seal.cracking .crack{opacity:1}
+.gulabi-patrika-root .op-seal.cracking .h.l{transform:translate(-18px,-6px) rotate(-14deg);opacity:0}
+.gulabi-patrika-root .op-seal.cracking .h.r{transform:translate(18px,6px) rotate(14deg);opacity:0}
+.gulabi-patrika-root .op-tap{position:absolute;z-index:7;cursor:pointer;border-radius:50%;background:transparent;border:0}
+.gulabi-patrika-root .op-hint{position:absolute;z-index:6;text-align:center;color:#ffe9b0;font-family:var(--cinzel);font-size:12px;letter-spacing:.26em;text-transform:uppercase;pointer-events:none;animation:gp-ophint 2s ease-in-out infinite;transition:opacity .3s ease}
+@keyframes gp-ophint{0%,100%{opacity:.6;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+
+/* ================= 2. STICKY PARALLAX HERO STAGE (00:19-00:35) ================= */
+.gulabi-patrika-root .track{position:relative;height:auto;background:#0b56c5}
+.gulabi-patrika-root .stage{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;overflow:hidden;background:linear-gradient(180deg,#0950bc 0%,#1873e2 58%,#6eb8f6 100%)}
+.gulabi-patrika-root .hero-sky-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:0;pointer-events:none}
+.gulabi-patrika-root .hero-sky-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+
+.gulabi-patrika-root .names{position:relative;width:100%;z-index:2;padding:clamp(22px,4vh,46px) 16px 0;text-align:center;color:#fff;text-shadow:0 3px 22px rgba(8,22,68,.75),0 1px 8px rgba(0,0,0,.45);will-change:transform,opacity}
+.gulabi-patrika-root .names .ganesh{font-family:var(--hindi);font-size:clamp(.95rem,2.2vw,1.25rem);color:#fff2c8;margin:0 0 4px}
+.gulabi-patrika-root .names h1{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(2.5rem,min(11vw,8.5svh),5.4rem);line-height:.92;text-shadow:0 4px 26px rgba(10,24,68,.78),0 1px 0 rgba(255,214,120,.65)}
+.gulabi-patrika-root .names .weds{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.25rem,3.4vw,2.1rem);letter-spacing:.16em;color:#ffe9b0;margin:.08em 0}
+.gulabi-patrika-root .names .subline{margin:6px 0 0;font-size:clamp(1rem,2.4vw,1.35rem);letter-spacing:.08em}
+.gulabi-patrika-root .names .hero-guest{margin:4px 0 0;font-size:clamp(.92rem,2vw,1.15rem);color:#fff3d4;font-style:italic}
+
+.gulabi-patrika-root .hawa-bg{position:relative;z-index:4;flex:none;width:min(96vw,840px);margin-top:clamp(-28px,-2.5vw,0px);transform-origin:50% 100%;pointer-events:none;will-change:transform}
+.gulabi-patrika-root .hawa-bg img{width:100%;height:auto;display:block}
+
+.gulabi-patrika-root .hero-tree{position:absolute;bottom:-4px;width:clamp(140px,24vw,300px);height:auto;z-index:5;pointer-events:none;will-change:opacity,transform}
+.gulabi-patrika-root .hero-tree.l{left:0}
+.gulabi-patrika-root .hero-tree.r{right:0}
+.gulabi-patrika-root .hero-tree img{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,.32))}
+
+.gulabi-patrika-root .hero-cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-family:var(--cinzel);font-size:11px;letter-spacing:.26em;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.65);animation:gp-bob 2.2s ease-in-out infinite;transition:opacity .3s ease}
+.gulabi-patrika-root .hero-cue i{width:10px;height:10px;border-right:2px solid #ffe9b0;border-bottom:2px solid #ffe9b0;transform:rotate(45deg);display:block}
+@keyframes gp-bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
+
+/* ================= 3. JAIPUR STREET TRAFFIC BAND (00:34-00:44) ================= */
+.gulabi-patrika-root .road-scene{position:relative;width:100%;height:132px;overflow:hidden;background:linear-gradient(180deg,#484b52,#35373d 50%,#2c2e33);border-top:5px solid #f4f1e6;border-bottom:6px solid #f4f1e6;box-shadow:0 10px 26px rgba(0,0,0,.18);z-index:5}
+.gulabi-patrika-root .road-scene:before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,#f3d34a 0 42px,transparent 42px 84px)}
+.gulabi-patrika-root .lane{position:absolute;left:0;right:0;height:62px;pointer-events:none}
+.gulabi-patrika-root .lane-a{top:4px;z-index:2}.lane-b{bottom:4px;z-index:3}
+.gulabi-patrika-root .veh{position:absolute;bottom:0;width:clamp(124px,14vw,165px);height:auto;will-change:transform}
+.gulabi-patrika-root .veh svg,.gulabi-patrika-root .veh img{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.gulabi-patrika-root .veh.ltr{left:-170px;animation:gp-rtl 14s linear infinite reverse}
+.gulabi-patrika-root .veh.rtl{left:-170px;animation:gp-ltr 11.5s linear infinite}
+.gulabi-patrika-root .veh .bob{animation:gp-vbob .42s ease-in-out infinite alternate}
+@keyframes gp-ltr{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 340px))}}
+@keyframes gp-rtl{from{transform:translateX(0) scaleX(-1)}to{transform:translateX(calc(100vw + 340px)) scaleX(-1)}}
+@keyframes gp-vbob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+
+/* ================= 4. ORNATE GATE ARCH, MARIGOLD PILLARS & SKYLINE (00:36-00:52) ================= */
+.gulabi-patrika-root .gtrack{position:relative;background:var(--damask);overflow:hidden}
+.gulabi-patrika-root .gate-crown{width:100%;background:linear-gradient(180deg,#35373d 0,#35373d 12px,transparent 12px);position:relative;z-index:4}
+.gulabi-patrika-root .gate-crown-svg{width:100%;height:auto;display:block;min-height:110px}
+.gulabi-patrika-root .gate-cols{position:relative;display:grid;grid-template-columns:clamp(32px,6.5vw,92px) 1fr clamp(32px,6.5vw,92px);align-items:stretch}
+.gulabi-patrika-root .gate-pillar{background:var(--marigold-strip);background-size:100% auto;background-repeat:repeat-y;box-shadow:inset -4px 0 12px rgba(90,25,30,.18)}
+.gulabi-patrika-root .gate-pillar.r{transform:scaleX(-1)}
+
+.gulabi-patrika-root .gnote{position:relative;z-index:2;text-align:center;color:var(--maroon);padding:clamp(18px,4vw,42px) clamp(14px,3vw,36px) 24px}
+.gulabi-patrika-root .gn-deity-photo{width:clamp(108px,14vw,148px);aspect-ratio:3/4;margin:0 auto 14px;border-radius:120px 120px 12px 12px;overflow:hidden;border:3px solid #d49b2d;box-shadow:0 10px 24px rgba(85,20,30,.2)}
+.gulabi-patrika-root .gn-deity-photo img{width:100%;height:100%;object-fit:cover}
+.gulabi-patrika-root .gn-shri{font-family:var(--hindi);font-size:clamp(1.05rem,2.4vw,1.35rem);color:#b07a1e;margin:0 0 10px}
+.gulabi-patrika-root .gn-dear{font-family:var(--cinzel);font-size:13px;letter-spacing:.38em;text-transform:uppercase;color:#a9761f;margin:0 0 2px}
+.gulabi-patrika-root .gn-name{font-family:var(--disp);font-size:clamp(1.75rem,4.5vw,2.7rem);margin:0 0 8px;color:var(--maroon);letter-spacing:.04em}
+.gulabi-patrika-root .gn-name .q{color:#c9a24d;font-family:var(--serif)}
+.gulabi-patrika-root .gn-quote{max-width:460px;margin:0 auto 24px;font-style:italic;color:var(--ink);font-size:clamp(1rem,2.2vw,1.2rem)}
+.gulabi-patrika-root .gn-pre{font-size:clamp(1rem,2.3vw,1.25rem);color:var(--ink);max-width:460px;margin:0 auto 12px}
+.gulabi-patrika-root .gn-n{font-family:var(--disp);font-size:clamp(2.5rem,7.2vw,4.4rem);line-height:1;margin:0;color:var(--maroon)}
+.gulabi-patrika-root .gn-amp{font-family:var(--serif);font-size:clamp(1.8rem,4.4vw,2.7rem);color:#c9a24d;margin:4px 0}
+.gulabi-patrika-root .gn-hi{font-family:var(--hindi);font-size:clamp(1.2rem,2.8vw,1.65rem);color:#b07a1e;margin:10px 0 0}
+.gulabi-patrika-root .gn-orn{display:flex;align-items:center;justify-content:center;gap:12px;max-width:340px;margin:18px auto 14px}
+.gulabi-patrika-root .gn-orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a24d,transparent)}
+.gulabi-patrika-root .gn-cdh{font-family:var(--cinzel);font-size:clamp(12px,2vw,15px);letter-spacing:.26em;text-transform:uppercase;color:#a9761f;margin:8px 0 12px}
+.gulabi-patrika-root .gn-tiles{display:flex;justify-content:center;gap:clamp(8px,2vw,14px);flex-wrap:wrap}
+.gulabi-patrika-root .cd-tile{min-width:clamp(62px,10vw,80px);padding:10px 10px 8px;border-radius:10px;background:linear-gradient(180deg,#ffffff,#fbf4e6);color:var(--maroon);border:1.5px solid rgba(201,149,46,.55);box-shadow:0 6px 16px rgba(90,25,30,.1)}
+.gulabi-patrika-root .cd-tile b{display:block;font-family:var(--cinzel);font-size:clamp(22px,4.5vw,32px);line-height:1;color:var(--maroon)}
+.gulabi-patrika-root .cd-tile span{display:block;font-family:var(--cinzel);font-size:9px;letter-spacing:.18em;margin-top:5px;color:#8c6a43;text-transform:uppercase}
+.gulabi-patrika-root .gn-cd-sub{font-style:italic;color:var(--maroon);font-size:16px;margin:10px 0 0}
+.gulabi-patrika-root .gn-dest-lbl{font-family:var(--cinzel);font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#a9761f;margin:26px 0 2px}
+.gulabi-patrika-root .gn-vn{font-family:var(--disp);font-size:clamp(1.6rem,4.5vw,2.5rem);margin:0;color:var(--maroon)}
+.gulabi-patrika-root .gn-va{color:var(--muted);margin:2px 0 14px;font-size:17px}
+.gulabi-patrika-root .gn-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.gulabi-patrika-root .gp-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;border:1.5px solid var(--gold);background:linear-gradient(180deg,#8b1931,#6b1f2a);color:#fff7e6;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 6px 16px rgba(107,31,42,.28);transition:transform .2s,box-shadow .2s}
+.gulabi-patrika-root .gp-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(107,31,42,.38)}
+.gulabi-patrika-root .gp-btn.alt{background:#fffdf7;color:var(--maroon)}
+.gulabi-patrika-root .gn-end{font-style:italic;font-size:clamp(1.35rem,3.4vw,1.95rem);color:var(--maroon);margin:14px 0 4px}
+.gulabi-patrika-root .gn-sign{font-family:var(--serif);color:var(--muted);margin:0}
+
+.gulabi-patrika-root .palace-skyline-photo{position:relative;max-width:100%;margin:16px auto 0;overflow:hidden}
+.gulabi-patrika-root .palace-skyline-photo img,.gulabi-patrika-root .palace-skyline-photo svg{width:100%;height:clamp(240px,36vw,440px);object-fit:cover;object-position:50% 62%;display:block;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 100%)}
+.gulabi-patrika-root .balustrade-bar{position:relative;width:100%;height:42px;background:repeating-linear-gradient(90deg,#f2e1c4 0 28px,#c9952e 28px 34px,#fdfaf4 34px 58px);border-top:5px solid #d49b2d;border-bottom:6px solid #7a1829;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.gulabi-patrika-root .garland-festoon{position:relative;z-index:6;width:100%;height:48px;margin-bottom:-20px;background:radial-gradient(48px 30px at 24px 0,#ff9800 55%,#ffc107 78%,transparent 82%) repeat-x;background-size:48px 48px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));pointer-events:none}
+
+/* ================= 5. PAINTED CORRIDOR & 3D EVENT DECK (00:53-00:56) ================= */
+.gulabi-patrika-root .wall{position:relative;padding:clamp(42px,7vh,74px) 0 132px;background:#3a1812;overflow:hidden}
+.gulabi-patrika-root .wall-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:saturate(1.1) contrast(1.04)}
+.gulabi-patrika-root .wall-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,238,206,.48) 0%,rgba(255,230,185,.25) 45%,rgba(255,244,226,.52) 100%);pointer-events:none}
+.gulabi-patrika-root .wall-head{position:relative;z-index:4;text-align:center;margin:4px 0 28px;padding:0 16px}
+.gulabi-patrika-root .wall-head p{font-family:var(--hindi);color:#5c111e;margin:0 0 2px;font-size:1.18rem;text-shadow:0 1px 6px rgba(255,248,230,.85)}
+.gulabi-patrika-root .wall-head h2{font-family:var(--disp);font-weight:400;font-size:clamp(1.9rem,5vw,3rem);color:var(--maroon);margin:0;text-shadow:0 2px 12px rgba(255,250,240,.9)}
+.gulabi-patrika-root .ev-wrap{position:relative;z-index:4;max-width:740px;margin:0 auto;padding:0 16px}
+.gulabi-patrika-root .ev-deck{position:relative;min-height:420px;display:grid;perspective:1200px}
+.gulabi-patrika-root .ev-slide{grid-area:1/1;transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .55s ease;pointer-events:none;opacity:0}
+.gulabi-patrika-root .ev-slide[data-pos="on"]{transform:translateX(0) scale(1);opacity:1;z-index:4;pointer-events:auto}
+.gulabi-patrika-root .ev-slide[data-pos="next"]{transform:translateX(15%) scale(.9) rotateY(-6deg);opacity:.58;z-index:2;pointer-events:auto;cursor:pointer}
+.gulabi-patrika-root .ev-slide[data-pos="prev"]{transform:translateX(-15%) scale(.9) rotateY(6deg);opacity:.58;z-index:2;pointer-events:auto;cursor:pointer}
+.gulabi-patrika-root .ev-slide[data-pos="offr"]{transform:translateX(30%) scale(.82);opacity:0;z-index:1}
+.gulabi-patrika-root .ev-slide[data-pos="offl"]{transform:translateX(-30%) scale(.82);opacity:0;z-index:1}
+.gulabi-patrika-root .ev-slide[data-theme="haldi"]{--d:#a86a00;--m:#e8a317;--l:#fff6d6;--l2:#ffe59d}
+.gulabi-patrika-root .ev-slide[data-theme="mehndi"]{--d:#2f6b2f;--m:#5e9e3e;--l:#f3fae6;--l2:#d4eab3}
+.gulabi-patrika-root .ev-slide[data-theme="sangeet"]{--d:#6d2865;--m:#b858a4;--l:#fcf3fb;--l2:#efd0ea}
+.gulabi-patrika-root .ev-slide[data-theme="others"],.gulabi-patrika-root .ev-slide[data-theme="others_men_only"],.gulabi-patrika-root .ev-slide[data-theme="others_women_only"]{--d:#a8241c;--m:#e2602a;--l:#fff2e8;--l2:#ffd0b0}
+.gulabi-patrika-root .ev-slide[data-theme="wedding_pheras"]{--d:#6b1f2a;--m:#b8862e;--l:#fff9ed;--l2:#f5deb2}
+.gulabi-patrika-root .ev-slide[data-theme="reception"]{--d:#6b1f2a;--m:#b8862e;--l:#fffaf0;--l2:#f3e1bd}
+.gulabi-patrika-root .ev-card{position:relative;display:grid;grid-template-columns:minmax(180px,225px) 1fr;gap:22px;align-items:center;padding:34px 28px 26px;border:1.5px solid color-mix(in srgb,var(--m) 65%,#c9a24d);border-radius:18px;background:radial-gradient(120% 120% at 15% 15%,var(--l) 0%,#fffdf8 58%,var(--l2) 140%);box-shadow:inset 0 0 0 4px rgba(255,255,255,.78),0 18px 38px rgba(45,10,18,.34)}
+.gulabi-patrika-root .ev-card:before,.gulabi-patrika-root .ev-card:after{content:"";position:absolute;width:30px;height:30px;border:1.8px solid var(--m);pointer-events:none}
+.gulabi-patrika-root .ev-card:before{top:9px;left:9px;border-right:0;border-bottom:0;border-radius:10px 0 0}
+.gulabi-patrika-root .ev-card:after{right:9px;bottom:9px;border-left:0;border-top:0;border-radius:0 0 10px}
+.gulabi-patrika-root .ev-crest{position:absolute;left:50%;top:-26px;transform:translateX(-50%);width:116px;height:46px;pointer-events:none;z-index:5;display:flex;align-items:center;justify-content:center}
+.gulabi-patrika-root .ev-art{aspect-ratio:4/5;border-radius:140px 140px 14px 14px;overflow:hidden;border:2px solid color-mix(in srgb,var(--m) 70%,#c9952e);background:#fffdf8;box-shadow:0 8px 18px rgba(0,0,0,.14),inset 0 0 0 4px rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center}
+.gulabi-patrika-root .ev-art img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.gulabi-patrika-root .ev-body{text-align:left}
+.gulabi-patrika-root .ev-title{font-family:var(--script);font-size:clamp(2rem,4.6vw,2.9rem);color:var(--d);margin:0 0 6px;line-height:1.05;font-weight:400}
+.gulabi-patrika-root .ev-meta{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:5px;color:#4a3a34;font-size:15px}
+.gulabi-patrika-root .ev-meta li{display:flex;align-items:center;gap:8px}
+.gulabi-patrika-root .ev-map{color:var(--d);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.gulabi-patrika-root .ev-note{font-style:italic;color:var(--muted);margin:0;font-size:15.5px;line-height:1.45}
+.gulabi-patrika-root .ev-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+.gulabi-patrika-root .ev-arr{width:34px;height:34px;border-radius:50%;border:1.5px solid #c9952e;background:#fffaf0;color:var(--maroon);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.gulabi-patrika-root .ev-pill{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;background:#fffaf0;border:1px solid rgba(201,149,46,.55);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.gulabi-patrika-root .ev-dots{display:flex;gap:6px;align-items:center}
+.gulabi-patrika-root .ev-dots button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(107,31,42,.25);cursor:pointer;padding:0}
+.gulabi-patrika-root .ev-dots button[aria-current="true"]{background:var(--maroon);width:10px;height:10px}
+.gulabi-patrika-root .ev-count{font-family:var(--cinzel);font-size:12px;letter-spacing:.1em;color:var(--maroon);border-left:1px solid rgba(107,31,42,.2);padding-left:10px}
+.gulabi-patrika-root .wall-clouds{position:absolute;left:0;right:0;bottom:-2px;height:130px;z-index:5;pointer-events:none;background:radial-gradient(ellipse 160px 58px at 8% 85%,#fff 58%,rgba(255,255,255,0) 76%),radial-gradient(ellipse 200px 70px at 26% 74%,#fff 60%,rgba(255,255,255,0) 78%),radial-gradient(ellipse 240px 80px at 50% 80%,#fff 62%,rgba(255,255,255,0) 80%),radial-gradient(ellipse 195px 68px at 74% 76%,#fff 60%,rgba(255,255,255,0) 78%),radial-gradient(ellipse 170px 60px at 92% 86%,#fff 58%,rgba(255,255,255,0) 76%),linear-gradient(180deg,transparent 35%,rgba(255,255,255,.9) 80%,#1562cb 100%)}
+@media(max-width:640px){.gulabi-patrika-root .ev-card{grid-template-columns:1fr;text-align:center}.gulabi-patrika-root .ev-body{text-align:center}.gulabi-patrika-root .ev-meta li{justify-content:center}.gulabi-patrika-root .ev-art{max-width:175px;margin:0 auto}}
+
+/* ================= 6. PATRIKA PALACE COURTYARD (00:57-01:00) ================= */
+.gulabi-patrika-root .pg4{position:relative;min-height:88svh;overflow:hidden;background:#1562cb;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.gulabi-patrika-root .p4-real-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.gulabi-patrika-root .p4-overlay-text{position:relative;z-index:5;margin-bottom:clamp(26px,5vh,48px);padding:14px 28px;border-radius:999px;background:rgba(40,6,14,.62);backdrop-filter:blur(6px);border:1px solid rgba(242,201,110,.58);text-align:center;color:#fff}
+.gulabi-patrika-root .p4-script{font-family:var(--script);font-size:clamp(2rem,5vw,3rem);color:#ffe9b0;margin:0;line-height:1}
+.gulabi-patrika-root .p4-overlay-text span{font-family:var(--cinzel);font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+.gulabi-patrika-root .p4-petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.gulabi-patrika-root .p4-petal{position:absolute;top:-30px;width:13px;height:9px;border-radius:70% 30% 65% 35%;background:linear-gradient(135deg,#ff9eb5,#d6456b);opacity:.88;animation:gp-p4fall linear infinite}
+@keyframes gp-p4fall{0%{transform:translate3d(0,-20px,0) rotate(0deg)}100%{transform:translate3d(var(--dx,60px),105vh,0) rotate(360deg)}}
+.gulabi-patrika-root .p4-terrace{position:relative;z-index:5;width:100%;height:26px;background:repeating-linear-gradient(90deg,#f5e4ca 0 36px,#c7985c 36px 42px,#e5cca8 42px 72px);border-top:4px solid #fff7ea;border-bottom:4px solid #70460b}
+
+/* ================= 7. FAMILIES + HANGING BRASS LANTERNS (01:00-01:04) ================= */
+.gulabi-patrika-root .pg5{position:relative;padding:0 0 64px;background:var(--paisley);color:#fff8ea;overflow:hidden}
+.gulabi-patrika-root .p5-rod{height:16px;background:linear-gradient(180deg,#f6d97e,#b87d1e 60%,#70460b);border-bottom:2px solid #ffe9b0;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.gulabi-patrika-root .p5-top{position:relative;max-width:1160px;margin:0 auto;padding:24px 16px 8px;display:flex;align-items:flex-start;justify-content:center}
+.gulabi-patrika-root .p5-lantern{position:absolute;top:-2px;width:clamp(72px,11vw,138px);pointer-events:none;animation:gp-sway 4.4s ease-in-out infinite;transform-origin:top center;z-index:3}
+.gulabi-patrika-root .p5-lantern.l{left:clamp(8px,3vw,36px)}.gulabi-patrika-root .p5-lantern.r{right:clamp(8px,3vw,36px);animation-delay:-2.2s}
+@keyframes gp-sway{0%,100%{rotate:0deg}50%{rotate:2deg}}
+.gulabi-patrika-root .p5-head{text-align:center;position:relative;z-index:2;padding:0 clamp(76px,14vw,180px)}
+.gulabi-patrika-root .p5-hi{font-family:var(--hindi);color:#f6d98a;margin:0 0 2px;font-size:clamp(.95rem,2.2vw,1.25rem)}
+.gulabi-patrika-root .p5-t1{display:block;font-family:var(--script);font-size:clamp(2.2rem,5.5vw,3.4rem);color:#fff7e6;line-height:.95}
+.gulabi-patrika-root .p5-t2{display:block;font-family:var(--cinzel);font-size:clamp(1.25rem,3.4vw,2rem);letter-spacing:.18em;color:#f6d98a;margin-top:4px}
+.gulabi-patrika-root .p5-t3{display:block;font-family:var(--cinzel);font-size:clamp(.85rem,2vw,1.1rem);letter-spacing:.35em;color:#ffe9b0;margin-top:4px}
+.gulabi-patrika-root .p5-arch-wrap{position:relative;max-width:980px;margin:14px auto 0;padding:0 16px}
+.gulabi-patrika-root .p5-arch-frame{position:relative;background:var(--damask);border:10px solid #d49b2d;border-radius:30px;box-shadow:0 28px 70px rgba(8,0,3,.65),inset 0 0 0 4px #fff7e2,inset 0 0 0 7px #b57b16;overflow:hidden}
+.gulabi-patrika-root .p5-arch-banner{width:100%;max-height:360px;object-fit:cover;object-position:50% 8%;display:block;-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,#000 68%,transparent 100%)}
+.gulabi-patrika-root .p5-arch-inner{position:relative;margin-top:clamp(-110px,-12vw,-48px);padding:0 clamp(16px,4vw,42px) 38px;text-align:center;color:var(--maroon)}
+.gulabi-patrika-root .p5-bond b{display:block;font-family:var(--hindi);font-size:clamp(1.35rem,3vw,1.9rem);color:#7a1829}
+.gulabi-patrika-root .p5-bond span{display:block;font-style:italic;color:#a9761f;font-size:1.1rem;margin-top:2px}
+.gulabi-patrika-root .p5-unite{margin:12px auto 22px;font-family:var(--script);font-size:clamp(1.6rem,3.5vw,2.2rem);color:#7a1829}
+.gulabi-patrika-root .p5-fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px;align-items:end}
+.gulabi-patrika-root .p5-fam{position:relative;text-align:center;padding-bottom:14px}
+.gulabi-patrika-root .p5-pill{display:inline-block;padding:6px 24px;border-radius:999px;background:linear-gradient(180deg,#8b1931,#611120);color:#fff7e6;font-family:var(--cinzel);font-size:11px;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 4px 12px rgba(90,15,25,.28);margin-bottom:18px}
+.gulabi-patrika-root .p5-portrait-box{position:relative;width:min(300px,78vw);margin:0 auto}
+.gulabi-patrika-root .p5-photo{width:78%;aspect-ratio:3/4;margin:0 auto;border-radius:140px 140px 12px 12px;overflow:hidden;border:3px solid #d49b2d;background:#f2e1c4;box-shadow:0 12px 28px rgba(70,15,20,.22),inset 0 0 0 3px #fff8ea}
+.gulabi-patrika-root .p5-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.gulabi-patrika-root .p5-fam-names{margin:12px 0 0;font-family:var(--serif);font-size:18px;color:var(--maroon);font-weight:700}
+
+/* Peacock Royal Frieze between Family & Story (01:04) */
+.gulabi-patrika-root .peacock-frieze{position:relative;height:54px;background:linear-gradient(180deg,#f0cf7b,#c48824 62%,#7a490c);border-top:2px solid #ffe9b0;border-bottom:3px solid #4b0b1a;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(12px,4vw,48px);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.gulabi-patrika-root .peacock-frieze span{font-family:var(--cinzel);font-size:11px;letter-spacing:.35em;color:#4b0b1a;font-weight:700;text-transform:uppercase}
+
+/* ================= 8. HORIZONTAL RUNWAY TIMELINE (01:04-01:06) ================= */
+.gulabi-patrika-root .pgc{position:relative;background:var(--paisley);color:#fff8ea}
+.gulabi-patrika-root .rw-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.gulabi-patrika-root .pc-head{position:absolute;top:clamp(18px,3.5vh,34px);left:0;right:0;text-align:center;z-index:4;pointer-events:none}
+.gulabi-patrika-root .pc-head h2{font-family:var(--script);font-weight:400;font-size:clamp(2.2rem,5.2vw,3.4rem);margin:0;color:#ffe9b0;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.gulabi-patrika-root .rw-track{position:relative;display:flex;align-items:center;gap:clamp(44px,6vw,90px);padding:0 12vw;height:68vh;will-change:transform;width:max-content}
+.gulabi-patrika-root .rw-line{position:absolute;left:8vw;right:8vw;top:50%;height:2px;background:linear-gradient(90deg,rgba(242,201,110,.3),rgba(242,201,110,.85),rgba(242,201,110,.3));pointer-events:none}
+.gulabi-patrika-root .rw-plane{position:absolute;top:50%;left:8vw;width:44px;height:28px;transform:translate(-50%,-50%);z-index:6;pointer-events:none;color:#ffe9b0;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+.gulabi-patrika-root .rw-quote{min-width:220px;text-align:center;z-index:2}
+.gulabi-patrika-root .rq-pre{font-family:var(--cinzel);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-bright);margin:0 0 4px}
+.gulabi-patrika-root .rq-script{font-family:var(--script);font-size:clamp(2.2rem,5vw,3.4rem);margin:0;color:#fff8ea}
+.gulabi-patrika-root .rq-city{font-family:var(--hindi);color:#f2c96e;margin:4px 0 0;font-size:1.15rem}
+.gulabi-patrika-root .rw-step{position:relative;width:clamp(190px,22vw,260px);flex:none;z-index:3}
+.gulabi-patrika-root .rw-step:after{content:"";position:absolute;left:50%;width:12px;height:12px;border-radius:50%;background:#f2c96e;border:2px solid #550b1d;box-shadow:0 0 10px rgba(242,201,110,.75);transform:translateX(-50%)}
+.gulabi-patrika-root .rw-step.up{transform:translateY(-22%)}
+.gulabi-patrika-root .rw-step.up:after{bottom:-32px}
+.gulabi-patrika-root .rw-step.down{transform:translateY(22%)}
+.gulabi-patrika-root .rw-step.down:after{top:-32px}
+.gulabi-patrika-root .rw-photo{width:100%;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:0;padding:0;cursor:zoom-in;background:#2f0610;box-shadow:0 0 0 2px #e8c97a,0 0 0 6px rgba(92,15,34,.85),0 18px 34px rgba(0,0,0,.45);transition:transform .35s ease,box-shadow .35s ease}
+.gulabi-patrika-root .rw-photo:hover{transform:scale(1.04);box-shadow:0 0 0 2px #ffe7a8,0 0 24px rgba(242,201,110,.5)}
+.gulabi-patrika-root .rw-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.gulabi-patrika-root .rw-cap{text-align:center;font-style:italic;color:#ffe9b0;margin:8px 0 0;font-size:15px}
+.gulabi-patrika-root .rw-note{min-width:170px;text-align:center;font-family:var(--script);font-size:clamp(1.6rem,3.4vw,2.4rem);color:#ffe9b0;opacity:.92}
+.gulabi-patrika-root .rw-lb{position:fixed;inset:0;z-index:120;background:rgba(12,2,6,.88);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.gulabi-patrika-root .rw-lb-inner{max-width:min(90vw,540px);max-height:85vh;border-radius:18px;overflow:hidden;border:2px solid var(--gold-bright);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+
+/* ================= 9. VELVET-CURTAINED RSVP STAGE (01:07-01:08) ================= */
+.gulabi-patrika-root .pg6{position:relative;padding:clamp(64px,10vh,110px) 16px;background:var(--paisley);overflow:hidden}
+.gulabi-patrika-root .curtain{position:absolute;top:0;bottom:0;width:clamp(54px,13vw,180px);pointer-events:none;z-index:4}
+.gulabi-patrika-root .curtain.l{left:0;background:linear-gradient(90deg,#3d0410 0%,#780c24 38%,#4f0716 62%,#8b132e 82%,transparent 100%);box-shadow:inset -16px 0 32px rgba(0,0,0,.35)}
+.gulabi-patrika-root .curtain.r{right:0;background:linear-gradient(270deg,#3d0410 0%,#780c24 38%,#4f0716 62%,#8b132e 82%,transparent 100%);box-shadow:inset 16px 0 32px rgba(0,0,0,.35)}
+.gulabi-patrika-root .curtain:after{content:"";position:absolute;top:44%;width:100%;height:14px;background:linear-gradient(180deg,#f7db86,#c9952e);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.gulabi-patrika-root .p6-fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.gulabi-patrika-root .p6-h{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);animation:gp-heart var(--d) ease-out var(--dl) forwards;opacity:0}
+.gulabi-patrika-root .p6-h:before,.gulabi-patrika-root .p6-h:after{content:"";position:absolute;width:52%;height:82%;background:#ff6c8f;border-radius:50px 50px 0 0}
+.gulabi-patrika-root .p6-h:before{left:50%;transform:rotate(-45deg);transform-origin:0 100%}
+.gulabi-patrika-root .p6-h:after{left:0;transform:rotate(45deg);transform-origin:100% 100%}
+@keyframes gp-heart{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(var(--r0))}15%{opacity:1}100%{opacity:0;transform:translate(var(--sx),calc(var(--rise)*-1)) scale(1.15) rotate(calc(var(--r0)*-1))}}
+.gulabi-patrika-root .p6-arch{position:relative;z-index:3;max-width:620px;margin:0 auto;padding:clamp(34px,5vw,54px) clamp(22px,4vw,42px);text-align:center;border-radius:260px 260px 24px 24px;border:3px solid var(--gold);background:var(--damask);color:var(--maroon);box-shadow:0 24px 54px rgba(10,0,4,.5),inset 0 0 0 6px rgba(201,149,46,.22)}
+.gulabi-patrika-root .p6-k{font-family:var(--cinzel);font-size:12px;letter-spacing:.35em;color:#a9761f;margin:0 0 6px}
+.gulabi-patrika-root .p6-dear{font-style:italic;color:var(--muted);margin:0 0 4px}
+.gulabi-patrika-root .p6-title{font-family:var(--disp);font-weight:400;font-size:clamp(2rem,5vw,3rem);margin:0 0 12px}
+.gulabi-patrika-root .p6-note{max-width:440px;margin:0 auto 12px;color:var(--ink)}
+.gulabi-patrika-root .p6-when{font-family:var(--cinzel);font-size:13px;letter-spacing:.14em;color:#a9761f;margin:0 0 18px}
+.gulabi-patrika-root .p6-btn{position:relative;padding:15px 34px;border:0;border-radius:999px;cursor:pointer;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.08em;color:#fff7e6;background:linear-gradient(180deg,#9a1d3a,#6b1f2a);box-shadow:0 10px 24px rgba(107,31,42,.38),inset 0 0 0 2px rgba(242,201,110,.75);transition:transform .2s}
+.gulabi-patrika-root .p6-btn:hover{transform:translateY(-2px)}
+.gulabi-patrika-root .p6-btn.done{background:linear-gradient(180deg,#fff1c4,#f2c96e 45%,#c9952e);color:var(--maroon);cursor:default}
+.gulabi-patrika-root .p6-thanks{min-height:24px;margin:14px 0 0;font-style:italic;color:#9f1d35;font-weight:600}
+
+/* ================= 10. HAWA MAHAL ROYAL SHOWCASE (01:08-01:10) ================= */
+.gulabi-patrika-root .pg-hawa-show{position:relative;background:var(--paisley);padding:24px 0 0;overflow:hidden}
+.gulabi-patrika-root .hawa-frame{position:relative;max-width:1180px;margin:0 auto;padding:0 16px}
+.gulabi-patrika-root .hawa-card-box{position:relative;border-radius:18px 18px 0 0;overflow:hidden;border:4px solid #d49b2d;border-bottom:0;background:linear-gradient(180deg,#fdf5dc 0%,#f8de9d 45%,#efd093 100%);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.gulabi-patrika-root .hawa-card-box img{width:min(960px,100%);height:auto;margin:0 auto;display:block;padding-top:16px}
+.gulabi-patrika-root .hawa-crest-band{position:relative;z-index:4;padding:18px 16px 22px;background:linear-gradient(180deg,#6e1123,#460714);border-top:4px solid #d49b2d;text-align:center;color:#f6d97e}
+.gulabi-patrika-root .hawa-crest-band h3{margin:4px 0 0;font-family:var(--cinzel);font-size:clamp(1.1rem,2.8vw,1.6rem);letter-spacing:.36em;color:#f6d97e;font-weight:600}
+
+/* ================= 11. GOLDEN ARCH WISHES + ROYAL COLONNADE (01:11-01:12) ================= */
+.gulabi-patrika-root .pg7{position:relative;padding:clamp(42px,7vh,76px) 16px 0;background:var(--paisley);color:#fff8ea;overflow:hidden}
+.gulabi-patrika-root .p7-head{text-align:center;margin-bottom:24px}
+.gulabi-patrika-root .p7-hi{font-family:var(--hindi);color:var(--gold-bright);margin:0 0 4px}
+.gulabi-patrika-root .p7-title{font-family:var(--disp);font-weight:400;font-size:clamp(2rem,5vw,3.1rem);margin:0;color:#fff7e6}
+.gulabi-patrika-root .p7-sub{color:#ffe9b0;margin:4px 0 0;font-style:italic}
+.gulabi-patrika-root .p7-arch{position:relative;max-width:920px;margin:0 auto 42px;padding:clamp(54px,8vw,84px) clamp(18px,4vw,38px) clamp(24px,4vw,38px);border-radius:320px 320px 28px 28px;border:5px solid #d49b2d;background:var(--damask);color:var(--maroon);box-shadow:0 24px 60px rgba(10,0,4,.55),inset 0 0 0 5px #fffaf0,inset 0 0 0 8px rgba(201,149,46,.45)}
+.gulabi-patrika-root .p7-lantern-top{position:absolute;left:50%;top:-4px;transform:translateX(-50%);width:64px;pointer-events:none}
+.gulabi-patrika-root .wl{position:relative;display:flex;align-items:center;gap:10px}
+.gulabi-patrika-root .wl-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 14px;scrollbar-width:none;flex:1}
+.gulabi-patrika-root .wl-track::-webkit-scrollbar{display:none}
+.gulabi-patrika-root .wc{flex:0 0 min(260px,76vw);scroll-snap-align:start;padding:18px;border-radius:16px;background:#fffdf8;border:1.5px solid rgba(201,149,46,.55);box-shadow:0 8px 18px rgba(80,15,25,.1);display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.gulabi-patrika-root .wc p{margin:0 0 8px;font-style:italic;color:var(--ink)}
+.gulabi-patrika-root .wc p.clamped{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.gulabi-patrika-root .wc-more{align-self:flex-start;background:none;border:0;padding:0;color:#a9761f;font-size:13px;text-decoration:underline;cursor:pointer;margin-bottom:8px}
+.gulabi-patrika-root .wc b{color:#9f1d35;font-family:var(--cinzel);font-size:13px;letter-spacing:.08em}
+.gulabi-patrika-root .wl-nav{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--gold);background:#fffdf8;color:var(--maroon);cursor:pointer;flex:none;display:grid;place-items:center}
+.gulabi-patrika-root .wf{margin-top:24px;padding-top:20px;border-top:1px dashed rgba(201,149,46,.55);display:grid;gap:12px;max-width:500px;margin-inline:auto;text-align:left}
+.gulabi-patrika-root .wf-h{text-align:center;font-family:var(--disp);font-size:1.5rem;margin:0;color:var(--maroon)}
+.gulabi-patrika-root .wf label span{display:block;font-family:var(--cinzel);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#a9761f;margin-bottom:4px}
+.gulabi-patrika-root .wf input,.gulabi-patrika-root .wf textarea{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid rgba(201,149,46,.55);background:#fffdf9;font:inherit;color:var(--ink)}
+.gulabi-patrika-root .wf-msg{text-align:center;min-height:20px;font-size:15px;color:#9f1d35;margin:0}
+
+.gulabi-patrika-root .colonnade-div{width:100%;height:76px;background:repeating-linear-gradient(90deg,#7a1829 0 18px,#e3c389 18px 34px,#fdfaf4 34px 96px,#e3c389 96px 112px);border-top:8px solid #d49b2d;border-bottom:4px solid #b57b16;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+
+/* ================= 12. EMBOSSED SANDSTONE FOOTER & SAVE THE DATE (01:12-01:17) ================= */
+.gulabi-patrika-root .pg8{position:relative;padding:clamp(54px,9vh,88px) 16px 32px;background:linear-gradient(180deg,#f5ead0,#ead9b0);color:var(--maroon);text-align:center;overflow:hidden}
+.gulabi-patrika-root .pg8:before,.gulabi-patrika-root .pg8:after{content:"";position:absolute;top:0;bottom:0;width:min(14vw,150px);background:var(--sand-relief);background-repeat:repeat-y;background-size:100% auto;opacity:.85;pointer-events:none}
+.gulabi-patrika-root .pg8:before{left:0}.gulabi-patrika-root .pg8:after{right:0;transform:scaleX(-1)}
+.gulabi-patrika-root .p8-content{position:relative;z-index:2;max-width:700px;margin:0 auto;display:grid;gap:30px}
+.gulabi-patrika-root .p8-hi{font-family:var(--hindi);color:#a9761f;margin:0 0 2px}
+.gulabi-patrika-root .p8-h{font-family:var(--disp);font-weight:400;font-size:clamp(1.7rem,4.5vw,2.5rem);margin:0 0 10px}
+.gulabi-patrika-root .p8-people{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.gulabi-patrika-root .p8-person{min-width:210px;padding:16px 20px;border-radius:18px;background:#fffaf0;border:1.5px solid var(--gold);box-shadow:0 8px 20px rgba(90,25,30,.1);display:grid;gap:4px}
+.gulabi-patrika-root .p8-call{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:6px;padding:7px 16px;border-radius:999px;background:var(--maroon);color:#fff7e6;text-decoration:none;font-family:var(--cinzel);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.gulabi-patrika-root .p8-script{font-family:var(--script);font-size:clamp(2.5rem,6.5vw,3.8rem);color:#7a1829;margin:0}
+.gulabi-patrika-root .p8-save-lbl{font-family:var(--cinzel);font-size:12px;letter-spacing:.32em;color:#a9761f;text-transform:uppercase;margin:16px 0 4px}
+.gulabi-patrika-root .p8-save-date{font-family:var(--disp);font-size:clamp(2rem,6vw,3.2rem);color:var(--maroon);letter-spacing:.1em;margin:0}
+.gulabi-patrika-root .p8-save-sub{font-family:var(--cinzel);font-size:13px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase;margin:4px 0 18px}
+.gulabi-patrika-root .p8-sign{font-family:var(--script);font-size:2rem;color:#9f1d35;margin:8px 0 0}
+.gulabi-patrika-root .p8-sign span{display:block}
+
+/* ================= 13. PARALLAX MOUNTAINS & SUNLIT FORT FINALE (01:18-01:23) ================= */
+.gulabi-patrika-root .pg9{position:relative;background:#ead9b0;overflow:hidden;padding-top:12px}
+.gulabi-patrika-root .p9-stage{position:relative;width:100%;height:clamp(280px,40vw,480px);overflow:hidden;background:#ead9b0}
+.gulabi-patrika-root .p9-layer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
+.gulabi-patrika-root .p9-fort-wrap{z-index:2;inset:-6% 0 0 0;height:112%}
+.gulabi-patrika-root .p9-fort{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 100%)}
+.gulabi-patrika-root .p9-front-hills{z-index:3;top:auto;height:clamp(44px,7vw,86px);bottom:0}
+.gulabi-patrika-root .p9-crest-bar{position:relative;z-index:4;height:14px;background:linear-gradient(90deg,#6b1f2a,#c9952e 50%,#6b1f2a);border-top:2px solid #f2c96e}
+
+/* ================= MUSIC & RSVP MODAL ================= */
+.gulabi-patrika-root .gp-music{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:90;width:44px;height:44px;border-radius:50%;border:2px solid #f4c868;background:linear-gradient(180deg,#a61f38,#6e1123);color:#ffe9b0;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.38)}
+.gulabi-patrika-root .gp-music.wait{opacity:0;pointer-events:none}
+.gulabi-patrika-root .gp-music.on{animation:gp-spin 8s linear infinite}
+@keyframes gp-spin{to{transform:rotate(360deg)}}
+.gulabi-patrika-root .gp-rsvp{position:fixed;inset:0;z-index:130;background:rgba(20,4,8,.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+.gulabi-patrika-root .gp-rsvp-card{position:relative;width:min(460px,94vw);max-height:84vh;overflow:auto;padding:28px 24px;border-radius:20px;border:2px solid var(--gold);background:var(--damask);color:var(--maroon);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.gulabi-patrika-root .gp-rsvp-x{position:absolute;top:12px;right:14px;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--maroon);font-size:20px;cursor:pointer;line-height:1}
+.gulabi-patrika-root .gp-rsvp-form{display:grid;gap:12px;margin-top:14px;text-align:left}
+.gulabi-patrika-root .gp-rsvp-form label span{display:block;font-family:var(--cinzel);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a9761f;margin-bottom:4px}
+.gulabi-patrika-root .gp-rsvp-form input,.gulabi-patrika-root .gp-rsvp-form select,.gulabi-patrika-root .gp-rsvp-form textarea{width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid rgba(201,149,46,.55);background:#fff;font:inherit;color:var(--ink)}
+
+@media (max-width:768px){
+  .gulabi-patrika-root .stage{justify-content:flex-end;gap:clamp(20px,4.5svh,44px)}
+  .gulabi-patrika-root .names{padding-top:clamp(56px,11svh,104px)}
+  .gulabi-patrika-root .hawa-bg{width:100%;max-width:600px;margin-top:0}
+  .gulabi-patrika-root .hero-tree{width:clamp(72px,20vw,140px)}
+  .gulabi-patrika-root .road-scene{height:96px}
+  .gulabi-patrika-root .lane{height:42px}
+  .gulabi-patrika-root .lane-a{top:3px}
+  .gulabi-patrika-root .lane-b{bottom:3px}
+  .gulabi-patrika-root .veh{width:78px;left:-105px}
+  .gulabi-patrika-root .veh.ltr{left:-105px}
+  .gulabi-patrika-root .veh.rtl{left:-105px}
+  .gulabi-patrika-root .gate-crown-svg{min-height:54px}
+  .gulabi-patrika-root .gate-cols{grid-template-columns:clamp(20px,5vw,44px) 1fr clamp(20px,5vw,44px)}
+  .gulabi-patrika-root .gnote{padding:14px 10px 20px}
+  .gulabi-patrika-root .palace-skyline-photo img,.gulabi-patrika-root .palace-skyline-photo svg{height:clamp(190px,52vw,280px)}
+  .gulabi-patrika-root .ev-deck{min-height:0}
+  .gulabi-patrika-root .ev-slide[data-pos="next"]{transform:translateX(8%) scale(.93)}
+  .gulabi-patrika-root .ev-slide[data-pos="prev"]{transform:translateX(-8%) scale(.93)}
+  .gulabi-patrika-root .pg4{min-height:clamp(320px,72vw,480px)}
+  .gulabi-patrika-root .p4-overlay-text{padding:10px 20px;margin-bottom:18px}
+  .gulabi-patrika-root .p5-lantern{width:52px}
+  .gulabi-patrika-root .p5-head{padding:0 54px}
+  .gulabi-patrika-root .p5-t3{letter-spacing:.2em}
+  .gulabi-patrika-root .p5-fams{grid-template-columns:1fr;gap:22px}
+  .gulabi-patrika-root .peacock-frieze{height:auto;min-height:44px;padding:8px 12px;gap:6px 14px;flex-wrap:wrap;justify-content:center}
+  .gulabi-patrika-root .peacock-frieze span{font-size:9.5px;letter-spacing:.18em}
+  .gulabi-patrika-root .rw-track{gap:32px;padding:0 8vw;height:64vh}
+  .gulabi-patrika-root .rw-step{width:168px}
+  .gulabi-patrika-root .rw-step.up{transform:translateY(-10%)}
+  .gulabi-patrika-root .rw-step.down{transform:translateY(10%)}
+  .gulabi-patrika-root .curtain{width:28px}
+  .gulabi-patrika-root .p6-arch{padding:28px 16px;border-radius:170px 170px 20px 20px}
+  .gulabi-patrika-root .p7-arch{border-radius:160px 160px 22px 22px;padding:54px 12px 24px}
+  .gulabi-patrika-root .wc{flex:0 0 calc(100% - 8px)}
+  .gulabi-patrika-root .pg8:before,.gulabi-patrika-root .pg8:after{width:32px;opacity:.45}
+  .gulabi-patrika-root .p8-person{min-width:0;width:100%;max-width:300px}
+  .gulabi-patrika-root .p9-stage{height:clamp(200px,52vw,320px)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gulabi-patrika-root .veh,.gulabi-patrika-root .veh .bob,.gulabi-patrika-root .hero-sky-bg,.gulabi-patrika-root .p5-lantern,.gulabi-patrika-root .gp-music.on{animation:none!important}
+  .gulabi-patrika-root .rv{opacity:1;transform:none;transition:none}
+}
