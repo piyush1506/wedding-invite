@@ -30,6 +30,15 @@ function fmtSaveDate(s: string): { display: string; weekday: string } {
   return { display: `${dd} · ${mm} · ${yyyy}`, weekday };
 }
 
+function fmtHeroDateParts(s: string): string {
+  const d = new Date(`${s}T00:00`);
+  if (Number.isNaN(d.getTime())) return s;
+  const dd = String(d.getDate()).padStart(2, '0');
+  const month = d.toLocaleDateString('en-US', { month: 'long' }).toUpperCase();
+  const yyyy = d.getFullYear();
+  return `${dd} | ${month} | ${yyyy}`;
+}
+
 /* ---------- 1. Wax-Seal Envelope Opening (matches 00:10-00:19) ---------- */
 const OpeningEnvelope: React.FC<{ onOpened: () => void; onTapStart?: () => void }> = ({
   onOpened,
@@ -101,9 +110,26 @@ const OpeningEnvelope: React.FC<{ onOpened: () => void; onTapStart?: () => void 
       }
       if (fsvgRef.current) {
         fsvgRef.current.setAttribute('viewBox', `0 0 ${EW} ${fh}`);
-        fsvgRef.current.innerHTML = `<polygon points="0,0 ${EW},0 ${EW / 2},${fh}" fill="none" stroke="rgba(242,201,110,.65)" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+        const steps = 14;
+        let lace = '';
+        for (let k = 0; k < steps; k++) {
+          const t1 = k / steps;
+          const t2 = (k + 1) / steps;
+          const x1 = (EW / 2) * t1;
+          const y1 = fh * t1;
+          const x2 = (EW / 2) * t2;
+          const y2 = fh * t2;
+          const cx = (x1 + x2) / 2 - 4;
+          const cy = (y1 + y2) / 2 + 4;
+          lace += `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="rgba(242,201,110,.78)" stroke-width="1.6"/>`;
+          const rx1 = EW - x1;
+          const rx2 = EW - x2;
+          const rcx = (rx1 + rx2) / 2 + 4;
+          lace += `<path d="M${rx1.toFixed(1)} ${y1.toFixed(1)} Q${rcx.toFixed(1)} ${cy.toFixed(1)} ${rx2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="rgba(242,201,110,.78)" stroke-width="1.6"/>`;
+        }
+        fsvgRef.current.innerHTML = `${lace}<polygon points="2,2 ${EW - 2},2 ${EW / 2},${fh - 2}" fill="none" stroke="rgba(242,201,110,.65)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
       }
-      if (toRef.current) toRef.current.style.top = `${fh + sd * 0.3}px`;
+      if (toRef.current) toRef.current.style.top = `${fh + sd * 0.54}px`;
       if (sealRef.current) sealRef.current.style.setProperty('--sd', `${sd}px`);
       place(sealRef.current, L + EW / 2 - sd / 2, T + fh - sd * 0.55, sd, sd);
       place(tapRef.current, L + EW / 2 - sd * 0.8, T + fh - sd * 0.8, sd * 1.6, sd * 1.6);
@@ -130,6 +156,10 @@ const OpeningEnvelope: React.FC<{ onOpened: () => void; onTapStart?: () => void 
     }, 220);
 
     setTimeout(() => {
+      flapRef.current?.classList.add('opened');
+    }, 520);
+
+    setTimeout(() => {
       cardRef.current?.animate(
         [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-44%) scale(1.04)' }],
         { duration: 620, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' }
@@ -138,13 +168,17 @@ const OpeningEnvelope: React.FC<{ onOpened: () => void; onTapStart?: () => void 
 
     setTimeout(() => {
       setCardFront(true);
-      const targetScale = Math.min(2.15, (window.innerWidth * 0.88) / Math.max(240, cardRef.current?.offsetWidth || 300));
+      const cw = Math.max(240, cardRef.current?.offsetWidth || 300);
+      const ch = Math.max(280, cardRef.current?.offsetHeight || 360);
+      const sx = Math.min(2.1, (window.innerWidth * 0.88) / cw);
+      const sy = Math.min(1.45, (window.innerHeight * 0.62) / ch);
+      const targetScale = Math.min(sx, sy);
       cardRef.current?.animate(
         [
           { transform: 'translateY(-44%) scale(1.04)' },
-          { transform: `translateY(-6%) scale(${targetScale.toFixed(2)}, ${(targetScale * 0.56).toFixed(2)})` },
+          { transform: `translateY(-4%) scale(${sx.toFixed(2)}, ${Math.max(targetScale, sy * 0.92).toFixed(2)})` },
         ],
-        { duration: 700, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'forwards' }
+        { duration: 720, easing: 'cubic-bezier(.2,.75,.2,1)', fill: 'forwards' }
       );
     }, 1220);
 
@@ -208,6 +242,14 @@ const OpeningEnvelope: React.FC<{ onOpened: () => void; onTapStart?: () => void 
           <i ref={pkBRef} />
         </div>
         <svg className="op-psvg" ref={psvgRef} preserveAspectRatio="none" aria-hidden="true" />
+        <svg className="op-pk-corner bl" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M4 38 V8 Q4 4 8 4 H38 M10 26 C10 14 16 10 26 10" fill="none" stroke="#f2c96e" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="13" cy="13" r="2.2" fill="#f2c96e" />
+        </svg>
+        <svg className="op-pk-corner br" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M4 38 V8 Q4 4 8 4 H38 M10 26 C10 14 16 10 26 10" fill="none" stroke="#f2c96e" strokeWidth="1.8" strokeLinecap="round" />
+          <circle cx="13" cy="13" r="2.2" fill="#f2c96e" />
+        </svg>
         <div className="op-to" ref={toRef}>
           <span className="k">DEAR</span>
           <span className="g guest-name">{guestName}</span>
@@ -216,9 +258,29 @@ const OpeningEnvelope: React.FC<{ onOpened: () => void; onTapStart?: () => void 
       </div>
 
       <div className="op-ep op-flap" ref={flapRef}>
-        <i className="face front" style={{ background: 'linear-gradient(180deg,#7c1d30,#54101d)' }} />
-        <i className="face back" style={{ background: 'linear-gradient(180deg,#4a0d19,#661726)' }} />
+        <i className="face front" />
+        <i className="face back" />
         <svg className="op-fsvg" ref={fsvgRef} preserveAspectRatio="none" aria-hidden="true" />
+        <svg className="op-flap-art" viewBox="0 0 180 76" aria-hidden="true">
+          <g stroke="#f2c96e" strokeWidth="1.3" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            {/* Left & Right Rajasthani Peacocks */}
+            <path d="M46 50 C38 42 36 28 44 20 C48 16 52 18 50 24 C48 29 44 33 46 40 C50 45 58 46 64 50" fill="rgba(242,201,110,0.18)" />
+            <path d="M36 46 C22 40 14 32 8 20 M32 49 C18 49 10 44 4 36" />
+            <circle cx="8" cy="20" r="2.2" fill="#d92b5e" />
+            <circle cx="4" cy="36" r="2.2" fill="#d92b5e" />
+            <g transform="translate(180,0) scale(-1,1)">
+              <path d="M46 50 C38 42 36 28 44 20 C48 16 52 18 50 24 C48 29 44 33 46 40 C50 45 58 46 64 50" fill="rgba(242,201,110,0.18)" />
+              <path d="M36 46 C22 40 14 32 8 20 M32 49 C18 49 10 44 4 36" />
+              <circle cx="8" cy="20" r="2.2" fill="#d92b5e" />
+              <circle cx="4" cy="36" r="2.2" fill="#d92b5e" />
+            </g>
+            {/* Center Blooming Lotus */}
+            <path d="M90 12 C78 28 76 46 90 58 C104 46 102 28 90 12 Z" fill="#d92b5e" />
+            <path d="M74 22 C64 36 68 50 86 58 C82 42 78 30 74 22 Z" fill="#b91d4a" />
+            <path d="M106 22 C116 36 112 50 94 58 C98 42 102 30 106 22 Z" fill="#b91d4a" />
+            <ellipse cx="90" cy="58" rx="14" ry="4.5" fill="#f2c96e" />
+          </g>
+        </svg>
       </div>
 
       <div className={`op-ep op-seal${cracking ? ' cracking' : ''}`} ref={sealRef}>
@@ -299,19 +361,19 @@ const HeroSkyCanvas: React.FC = () => {
         vec2 uv = gl_FragCoord.xy / r;
         float aspect = r.x / max(1.0, r.y);
         vec2 p = vec2((uv.x - 0.5) * aspect, uv.y);
-        vec3 topCol = vec3(0.04, 0.33, 0.78);
-        vec3 midCol = vec3(0.11, 0.49, 0.90);
-        vec3 horCol = vec3(0.42, 0.74, 0.97);
+        vec3 topCol = vec3(0.28, 0.62, 0.92);
+        vec3 midCol = vec3(0.56, 0.81, 0.97);
+        vec3 horCol = vec3(0.86, 0.94, 1.00);
         vec3 sky = mix(horCol, midCol, smoothstep(0.0, 0.48, uv.y));
         sky = mix(sky, topCol, smoothstep(0.45, 0.96, uv.y));
 
-        float band = smoothstep(0.18, 0.42, uv.y) * (1.0 - smoothstep(0.64, 0.86, uv.y));
+        float band = smoothstep(0.10, 0.36, uv.y) * (1.0 - smoothstep(0.72, 0.94, uv.y));
         float c1 = fbm(vec2(p.x * 1.9 - t * 0.016, p.y * 2.6 + 1.1));
         float c2 = fbm(vec2(p.x * 3.8 - t * 0.025 + 3.1, p.y * 4.6));
         float raw = c1 * 0.74 + c2 * 0.26;
-        float density = smoothstep(0.38, 0.66, raw) * band;
-        float highlight = smoothstep(0.46, 0.78, c2) * band;
-        vec3 cloudCol = mix(vec3(0.87, 0.93, 0.99), vec3(1.0, 1.0, 1.0), 0.55 + 0.45 * highlight);
+        float density = smoothstep(0.36, 0.64, raw) * band;
+        float highlight = smoothstep(0.44, 0.76, c2) * band;
+        vec3 cloudCol = mix(vec3(0.92, 0.96, 1.0), vec3(1.0, 1.0, 1.0), 0.6 + 0.4 * highlight);
         vec3 col = mix(sky, cloudCol, clamp(density * 1.05, 0.0, 1.0));
         gl_FragColor = vec4(col, 1.0);
       }`;
@@ -407,30 +469,150 @@ const HeroFoliage: React.FC<{ className?: string; opacity: number; side?: 'l' | 
   </div>
 );
 
-const GateCrownArch: React.FC = () => (
+const GateCrownArch: React.FC<{ src?: string }> = ({ src }) => (
   <div className="gate-crown" aria-hidden="true">
-    <svg viewBox="0 0 1440 165" className="gate-crown-svg" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="sandGate" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#d97745" />
-          <stop offset="65%" stopColor="#f3cca0" />
-          <stop offset="100%" stopColor="#fdfaf4" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M0 0 H1440 V165 H1325 C1240 165 1170 92 1030 92 C920 92 855 46 720 46 C585 46 520 92 410 92 C270 92 200 165 115 165 H0 Z"
-        fill="url(#sandGate)"
-      />
-      <path
-        d="M115 165 C200 165 270 92 410 92 C520 92 585 46 720 46 C855 46 920 92 1030 92 C1170 92 1240 165 1325 165"
-        fill="none"
-        stroke="#c9952e"
-        strokeWidth="6"
-      />
-      <circle cx="720" cy="22" r="10" fill="#ffe9b0" stroke="#9e1633" strokeWidth="3" />
-      <path d="M180 28h1080" stroke="#ffe9b0" strokeWidth="2.5" strokeDasharray="10 8" />
+    <div className="gate-top-frieze" />
+    <img
+      src={src || '/assets/lotus-bloom/gate-crown-arch.jpg'}
+      alt=""
+      className="gate-crown-img"
+    />
+    {/* Hanging marigold, jasmine & brass bell garlands inside the arch */}
+    <svg className="gate-garland l" viewBox="0 0 64 260" aria-hidden="true">
+      <line x1="20" y1="0" x2="20" y2="215" stroke="#4f8139" strokeWidth="2.5" />
+      <line x1="44" y1="0" x2="44" y2="175" stroke="#4f8139" strokeWidth="2.2" />
+      {[18, 42, 66, 90, 114, 138, 162, 186].map((y, idx) => (
+        <g key={`gl-${y}`}>
+          <circle cx="20" cy={y} r={idx % 2 === 0 ? 8.5 : 6.5} fill={idx % 3 === 0 ? '#ff9800' : idx % 3 === 1 ? '#ffc107' : '#fff7e6'} stroke="#c97a10" strokeWidth="1" />
+          <circle cx="20" cy={y} r="2.6" fill="#d92b5e" />
+        </g>
+      ))}
+      {[22, 46, 70, 94, 118, 142].map((y, idx) => (
+        <g key={`gr-${y}`}>
+          <circle cx="44" cy={y} r={idx % 2 === 0 ? 6 : 7.5} fill={idx % 2 === 0 ? '#fffaf0' : '#ff9800'} stroke="#d49b2d" strokeWidth="1" />
+        </g>
+      ))}
+      <path d="M10 215 Q20 199 30 215 L33 230 H7 Z" fill="#d49b2d" stroke="#7d5210" strokeWidth="1.2" />
+      <circle cx="20" cy="235" r="3.5" fill="#8b1931" />
+      <path d="M35 175 Q44 161 53 175 L55 188 H33 Z" fill="#d49b2d" stroke="#7d5210" strokeWidth="1.1" />
+      <circle cx="44" cy="192" r="3" fill="#8b1931" />
     </svg>
+    <svg className="gate-garland r" viewBox="0 0 64 260" aria-hidden="true">
+      <line x1="20" y1="0" x2="20" y2="215" stroke="#4f8139" strokeWidth="2.5" />
+      <line x1="44" y1="0" x2="44" y2="175" stroke="#4f8139" strokeWidth="2.2" />
+      {[18, 42, 66, 90, 114, 138, 162, 186].map((y, idx) => (
+        <g key={`rl-${y}`}>
+          <circle cx="20" cy={y} r={idx % 2 === 0 ? 8.5 : 6.5} fill={idx % 3 === 0 ? '#ff9800' : idx % 3 === 1 ? '#ffc107' : '#fff7e6'} stroke="#c97a10" strokeWidth="1" />
+          <circle cx="20" cy={y} r="2.6" fill="#d92b5e" />
+        </g>
+      ))}
+      {[22, 46, 70, 94, 118, 142].map((y, idx) => (
+        <g key={`rr-${y}`}>
+          <circle cx="44" cy={y} r={idx % 2 === 0 ? 6 : 7.5} fill={idx % 2 === 0 ? '#fffaf0' : '#ff9800'} stroke="#d49b2d" strokeWidth="1" />
+        </g>
+      ))}
+      <path d="M10 215 Q20 199 30 215 L33 230 H7 Z" fill="#d49b2d" stroke="#7d5210" strokeWidth="1.2" />
+      <circle cx="20" cy="235" r="3.5" fill="#8b1931" />
+      <path d="M35 175 Q44 161 53 175 L55 188 H33 Z" fill="#d49b2d" stroke="#7d5210" strokeWidth="1.1" />
+      <circle cx="44" cy="192" r="3" fill="#8b1931" />
+    </svg>
+    <HangingLantern className="gate-lamp l" />
+    <HangingLantern className="gate-lamp r" />
   </div>
+);
+
+const LotusDivider: React.FC<{ className?: string }> = ({ className = 'gp-lotus-div' }) => (
+  <div className={className} aria-hidden="true">
+    <i />
+    <svg viewBox="0 0 48 26" width="42" height="22">
+      <path d="M24 3 C19 10 19 18 24 22 C29 18 29 10 24 3 Z" fill="#d92b5e" stroke="#f2c96e" strokeWidth="1" />
+      <path d="M15 8 C11 14 14 21 22 22 C20 16 18 11 15 8 Z" fill="#b91d4a" stroke="#f2c96e" strokeWidth="0.9" />
+      <path d="M33 8 C37 14 34 21 26 22 C28 16 30 11 33 8 Z" fill="#b91d4a" stroke="#f2c96e" strokeWidth="0.9" />
+      <circle cx="24" cy="22" r="2.2" fill="#f2c96e" />
+    </svg>
+    <i />
+  </div>
+);
+
+const RsvpBellGarland: React.FC<{ className?: string }> = ({ className = '' }) => (
+  <svg viewBox="0 0 40 240" className={className} aria-hidden="true">
+    <line x1="20" y1="0" x2="20" y2="208" stroke="#e3b659" strokeWidth="2" />
+    {[18, 40, 62, 84, 106, 128, 150, 172, 192].map((y, idx) => (
+      <g key={y}>
+        <circle
+          cx="20"
+          cy={y}
+          r={idx % 3 === 0 ? 6 : 4.5}
+          fill={idx % 3 === 1 ? '#b91d4a' : '#fff7e6'}
+          stroke="#e3b659"
+          strokeWidth="1.1"
+        />
+      </g>
+    ))}
+    <path d="M9 208 Q20 192 31 208 L34 224 H6 Z" fill="#e5b95c" stroke="#7d5210" strokeWidth="1.2" />
+    <circle cx="20" cy="229" r="3.8" fill="#8b5a14" />
+  </svg>
+);
+
+const GoldenMinaret: React.FC<{ side: 'l' | 'r' }> = ({ side }) => (
+  <svg className={`p7-tw ${side}`} viewBox="0 0 70 420" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id={`gpTw-${side}`} x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stopColor="#8a5612" />
+        <stop offset="35%" stopColor="#f2c96e" />
+        <stop offset="65%" stopColor="#ffeab3" />
+        <stop offset="100%" stopColor="#7a490c" />
+      </linearGradient>
+    </defs>
+    <path d="M35 8 L35 20 M21 48 Q35 14 49 48 Z" fill={`url(#gpTw-${side})`} stroke="#5a3208" strokeWidth="1.2" />
+    <rect x="16" y="48" width="38" height="10" rx="2" fill="#c9952e" stroke="#5a3208" strokeWidth="1" />
+    <rect x="20" y="58" width="30" height="352" fill={`url(#gpTw-${side})`} stroke="#5a3208" strokeWidth="1.2" />
+    {[88, 148, 208, 268, 328, 388].map((y) => (
+      <g key={y}>
+        <rect x="14" y={y} width="42" height="8" rx="2" fill="#b87d1e" stroke="#ffe9b0" strokeWidth="0.9" />
+        <path d={`M27 ${y - 26} Q35 ${y - 38} 43 ${y - 26} V${y - 6} H27 Z`} fill="#4a0c18" stroke="#f2c96e" strokeWidth="1" />
+      </g>
+    ))}
+  </svg>
+);
+
+const CrimsonLotusSpray: React.FC<{ side: 'l' | 'r' }> = ({ side }) => (
+  <svg className={`hawa-spray ${side}`} viewBox="0 0 180 150" aria-hidden="true">
+    <g stroke="#f2c96e" strokeWidth="1.3">
+      <path d="M18 134 C46 106 84 88 128 84" fill="none" strokeWidth="2.5" />
+      <path d="M36 96 C22 68 30 38 56 28 C58 58 50 82 36 96 Z" fill="#b88220" />
+      <path d="M84 96 C96 66 122 50 148 54 C132 82 108 94 84 96 Z" fill="#9e6d18" />
+      <path d="M58 46 C46 72 48 106 72 124 C96 106 98 72 86 46 C76 58 68 58 58 46 Z" fill="#b91d4a" />
+      <path d="M72 28 C54 54 54 96 72 122 C90 96 90 54 72 28 Z" fill="#d92b5e" />
+      <path d="M32 74 C24 98 38 122 68 126 C56 102 44 86 32 74 Z" fill="#9e1633" />
+      <path d="M112 74 C120 98 106 122 76 126 C88 102 100 86 112 74 Z" fill="#9e1633" />
+      <ellipse cx="72" cy="122" rx="16" ry="7" fill="#f2c96e" />
+    </g>
+  </svg>
+);
+
+const FamilyCornerDecor: React.FC = () => (
+  <>
+    <svg className="p5-deco l" viewBox="0 0 110 120" aria-hidden="true">
+      <g stroke="#d49b2d" strokeWidth="1.2">
+        <path d="M18 112 Q8 70 28 32 Q42 62 34 112 Z" fill="#4f8139" />
+        <path d="M34 112 Q28 76 48 44 Q56 76 46 112 Z" fill="#639a47" />
+        <circle cx="24" cy="40" r="9" fill="#e6396b" />
+        <ellipse cx="32" cy="100" rx="16" ry="11" fill="#8b4d24" />
+        <ellipse cx="58" cy="102" rx="12" ry="9" fill="#a66332" />
+        <rect x="66" y="92" width="22" height="16" rx="3" fill="#6b1f2a" />
+      </g>
+    </svg>
+    <svg className="p5-deco r" viewBox="0 0 110 120" aria-hidden="true">
+      <g stroke="#d49b2d" strokeWidth="1.2">
+        <path d="M88 112 Q96 72 78 36 Q66 64 74 112 Z" fill="#4f8139" />
+        <circle cx="80" cy="42" r="8.5" fill="#e6396b" />
+        <path d="M22 96 Q24 72 48 70 Q70 70 76 90 L76 112 H66 V98 H54 V112 H44 V98 H32 V112 H22 Z" fill="#8d8b88" />
+        <path d="M22 86 Q10 88 12 76" fill="none" stroke="#8d8b88" strokeWidth="5" strokeLinecap="round" />
+        <path d="M34 72 H64 L68 88 H30 Z" fill="#b91d4a" />
+      </g>
+    </svg>
+  </>
 );
 
 const StreetVehicle: React.FC<{ kind: 'taxi' | 'auto1' | 'auto2' | 'auto3' }> = ({ kind }) => {
@@ -574,7 +756,7 @@ const GulabiPatrikaInner: React.FC = () => {
   const hawaRef = useRef<HTMLDivElement>(null);
   const cueRef = useRef<HTMLDivElement>(null);
 
-  const [cd, setCd] = useState({ days: '00', hrs: '00', min: '00', sec: '00', started: false });
+  const [cd, setCd] = useState({ days: '00', hrs: '00', min: '00', sec: '00', started: false, nowMs: Date.now() });
   const [evIdx, setEvIdx] = useState(0);
 
   const pgcRef = useRef<HTMLElement>(null);
@@ -585,6 +767,9 @@ const GulabiPatrikaInner: React.FC = () => {
   const pg6Ref = useRef<HTMLElement>(null);
   const p6FxRef = useRef<HTMLDivElement>(null);
   const [rsvpModalOpen, setRsvpModalOpen] = useState(false);
+  const [locationModalOpen, setLocationModalOpen] = useState(false);
+  const [addressCopied, setAddressCopied] = useState(false);
+  const [inviteShared, setInviteShared] = useState(false);
   const [rsvpForm, setRsvpForm] = useState<RSVPData>(
     initialRSVPData || { guests_count: 1, meal_preference: 'Vegetarian / Jain', arrival_note: '' }
   );
@@ -599,59 +784,117 @@ const GulabiPatrikaInner: React.FC = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const chimeRef = useRef<number | null>(null);
+  const startAppliedRef = useRef(false);
+
+  const stopAmbientChime = useCallback(() => {
+    if (chimeRef.current) {
+      clearInterval(chimeRef.current);
+      chimeRef.current = null;
+    }
+  }, []);
+
+  const startAmbientChime = useCallback(() => {
+    stopAmbientChime();
+    const Ctx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!audioCtxRef.current && Ctx) audioCtxRef.current = new Ctx();
+    audioCtxRef.current?.resume().catch(() => {});
+    const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 440.0, 392.0];
+    let i = 0;
+    const playNote = () => {
+      const ctx = audioCtxRef.current;
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = notes[i++ % notes.length];
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 1.4);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 1.45);
+    };
+    playNote();
+    chimeRef.current = window.setInterval(playNote, 950);
+    setPlaying(true);
+  }, [stopAmbientChime]);
+
+  const startMusic = useCallback(() => {
+    const audio = audioRef.current;
+    if (data.music.musicUrl && audio) {
+      if (!startAppliedRef.current && data.music.startTime > 0 && audio.currentTime < 0.5) {
+        try {
+          audio.currentTime = data.music.startTime;
+        } catch {
+          // Ignore seek before metadata ready
+        }
+        startAppliedRef.current = true;
+      }
+      audio
+        .play()
+        .then(() => {
+          stopAmbientChime();
+          setPlaying(true);
+        })
+        .catch(() => {
+          startAmbientChime();
+        });
+      return;
+    }
+    startAmbientChime();
+  }, [data.music.musicUrl, data.music.startTime, startAmbientChime, stopAmbientChime]);
+
+  const stopMusic = useCallback(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    stopAmbientChime();
+    setPlaying(false);
+  }, [stopAmbientChime]);
 
   const toggleMusic = useCallback(() => {
-    setPlaying((prev) => {
-      const next = !prev;
-      if (data.music.musicUrl && audioRef.current) {
-        if (next) audioRef.current.play().catch(() => {});
-        else audioRef.current.pause();
-        return next;
-      }
-      if (next) {
-        const Ctx =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (!audioCtxRef.current && Ctx) audioCtxRef.current = new Ctx();
-        audioCtxRef.current?.resume();
-        const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 440.0, 392.0];
-        let i = 0;
-        const playNote = () => {
-          const ctx = audioCtxRef.current;
-          if (!ctx) return;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.value = notes[i++ % notes.length];
-          gain.gain.setValueAtTime(0.001, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + 1.4);
-          osc.connect(gain).connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 1.45);
-        };
-        playNote();
-        chimeRef.current = window.setInterval(playNote, 950);
-      } else if (chimeRef.current) {
-        clearInterval(chimeRef.current);
-        chimeRef.current = null;
-      }
-      return next;
-    });
-  }, [data.music.musicUrl]);
+    if (playing) {
+      stopMusic();
+    } else {
+      startMusic();
+    }
+  }, [playing, startMusic, stopMusic]);
+
+  useEffect(() => {
+    startAppliedRef.current = false;
+  }, [data.music.musicUrl, data.music.startTime]);
 
   useEffect(() => {
     return () => {
-      if (chimeRef.current) clearInterval(chimeRef.current);
+      stopAmbientChime();
     };
-  }, []);
+  }, [stopAmbientChime]);
 
   useEffect(() => {
+    const parseDateTime = (dateStr: string, timeStr?: string): number => {
+      if (!dateStr) return NaN;
+      let hh = 17;
+      let mm = 15;
+      const m = (timeStr || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+      if (m) {
+        hh = parseInt(m[1], 10);
+        mm = parseInt(m[2], 10);
+        const mer = (m[3] || '').toUpperCase();
+        if (mer === 'PM' && hh < 12) hh += 12;
+        if (mer === 'AM' && hh === 12) hh = 0;
+      }
+      const iso = `${dateStr}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00`;
+      return new Date(iso).getTime();
+    };
+
     const tick = () => {
-      const target = new Date(`${data.weddingDate}T17:15:00`).getTime();
-      const diff = target - Date.now();
+      const now = Date.now();
+      const target = parseDateTime(data.weddingDate, data.weddingTime);
+      const diff = target - now;
       if (Number.isNaN(target) || diff <= 0) {
-        setCd({ days: '00', hrs: '00', min: '00', sec: '00', started: true });
+        setCd({ days: '00', hrs: '00', min: '00', sec: '00', started: true, nowMs: now });
         return;
       }
       const d = Math.floor(diff / 86400e3);
@@ -664,12 +907,13 @@ const GulabiPatrikaInner: React.FC = () => {
         min: String(m).padStart(2, '0'),
         sec: String(s).padStart(2, '0'),
         started: false,
+        nowMs: now,
       });
     };
     tick();
     const id = window.setInterval(tick, 1000);
     return () => clearInterval(id);
-  }, [data.weddingDate]);
+  }, [data.weddingDate, data.weddingTime]);
 
   useEffect(() => {
     if (data.events.length <= 1) return;
@@ -713,15 +957,11 @@ const GulabiPatrikaInner: React.FC = () => {
       ticking = false;
       const sy = window.scrollY;
       const vh = window.innerHeight;
-      if (trackRef.current && hawaRef.current) {
-        const trackMax = Math.max(1, trackRef.current.offsetHeight * 0.85);
+      if (trackRef.current && namesRef.current) {
+        const trackMax = Math.max(1, trackRef.current.offsetHeight * 0.75);
         const p = Math.min(1, Math.max(0, sy / trackMax));
-        const sc = 1 + p * 0.03;
-        hawaRef.current.style.transform = `translate3d(0,0,0) scale(${sc.toFixed(3)})`;
-        if (namesRef.current) {
-          namesRef.current.style.opacity = String(Math.max(0, 1 - p * 2.1).toFixed(3));
-          namesRef.current.style.transform = `translate3d(0,${(p * 56).toFixed(1)}px,0)`;
-        }
+        namesRef.current.style.opacity = String(Math.max(0.15, 1 - p * 0.85).toFixed(3));
+        namesRef.current.style.transform = `translate3d(0,${(p * 24).toFixed(1)}px,0) scale(${(1 - p * 0.03).toFixed(3)})`;
         if (cueRef.current) {
           cueRef.current.style.opacity = String(Math.max(0, 1 - p * 4).toFixed(2));
         }
@@ -806,19 +1046,42 @@ const GulabiPatrikaInner: React.FC = () => {
     link.click();
   };
 
+  const copyVenueAddress = async () => {
+    await navigator.clipboard.writeText(`${data.venue}, ${data.city}`);
+    setAddressCopied(true);
+    setTimeout(() => setAddressCopied(false), 1800);
+  };
+
+  const shareInvitation = async () => {
+    const shareUrl = window.location.href;
+    const shareTitle = `${data.first} & ${data.second}'s Wedding Invitation`;
+    const shareText = `You are cordially invited to celebrate the wedding of ${data.first} & ${data.second} at ${data.venue}, ${data.city}!`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        return;
+      } catch {
+        // Fall back to clipboard copy
+      }
+    }
+    await navigator.clipboard.writeText(shareUrl);
+    setInviteShared(true);
+    setTimeout(() => setInviteShared(false), 2000);
+  };
+
   const petalIndices = useMemo(() => Array.from({ length: 14 }, (_, i) => i), []);
   const saveDateInfo = useMemo(() => fmtSaveDate(data.weddingDate), [data.weddingDate]);
 
   return (
     <div
       ref={rootRef}
-      className={`gulabi-patrika-root${!opDone ? ' op-lock' : ''}${rsvpModalOpen ? ' gp-lock' : ''}`}
+      className={`gulabi-patrika-root${!opDone ? ' op-lock' : ''}${rsvpModalOpen || locationModalOpen ? ' gp-lock' : ''}`}
     >
       {!opDone && (
         <OpeningEnvelope
           key={replayKey}
           onTapStart={() => {
-            if (!playing && data.music.enabled) toggleMusic();
+            if (!playing && data.music.enabled) startMusic();
           }}
           onOpened={() => {
             setOpDone(true);
@@ -826,31 +1089,42 @@ const GulabiPatrikaInner: React.FC = () => {
         />
       )}
 
-      {/* 2. STICKY PARALLAX HERO HAWA MAHAL */}
+      {/* 2. WATERCOLOR BOTANICAL & COUPLE INVITATION HERO */}
       <section className="track" ref={trackRef}>
         <div className="stage">
-          {data.artwork.hero_sky && data.artwork.hero_sky !== '/assets/gulabi-patrika/hero-sky.jpg' ? (
-            <RealPhoto src={data.artwork.hero_sky} alt="" className="hero-sky-bg" />
-          ) : (
-            <HeroSkyCanvas />
-          )}
-          <div className="names" ref={namesRef}>
-            <p className="ganesh">{data.mangalacharan}</p>
-            <h1>
-              {data.first}
-              <span className="weds">weds</span>
-              {data.second}
+          <div className="hero-wc-art" aria-hidden="true">
+            <img src="/assets/gulabi-patrika/hero-watercolor.jpg" alt="" />
+          </div>
+
+          <div className="hero-wc-copy" ref={namesRef}>
+            <p className="hero-wc-kicker">
+              CELEBRATE WITH US AS
+              <br />
+              WE TIE THE KNOT
+            </p>
+
+            <h1 className="hero-wc-names">
+              <span>{data.first} &amp;</span>
+              <span>{data.second}</span>
             </h1>
-            <p className="subline">are getting married</p>
-            <p className="hero-guest">
-              Dear <span className="guest-name">{guestName}</span>, you are invited
+
+            <p className="hero-wc-sub">
+              YOUR COMPANY IS AWAITED
+              <br />
+              FOR <strong className="guest-name">{guestName}</strong>
+            </p>
+
+            <p className="hero-wc-date">{fmtHeroDateParts(data.weddingDate)}</p>
+
+            <p className="hero-wc-time">At {data.weddingTime}</p>
+
+            <p className="hero-wc-venue">
+              <strong>{data.venue}</strong>
+              <br />
+              {data.city}
             </p>
           </div>
-          <div className="hawa-bg" ref={hawaRef}>
-            <RealPhoto src={data.artwork.hawa_mahal} alt="Hawa Mahal, Jaipur" />
-          </div>
-          <HeroFoliage className="hero-tree l" opacity={1} side="l" />
-          <HeroFoliage className="hero-tree r" opacity={1} side="r" />
+
           <div className="hero-cue" ref={cueRef} aria-hidden="true">
             <span>Scroll down</span>
             <i />
@@ -858,37 +1132,32 @@ const GulabiPatrikaInner: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. JAIPUR STREET TRAFFIC BAND */}
-      <section className="road-scene" aria-hidden="true">
-        <div className="lane lane-a">
-          <div className="veh rtl" style={{ animationDelay: '-2s' }}>
-            <StreetVehicle kind="auto1" />
-          </div>
-          <div className="veh rtl" style={{ animationDelay: '-8s' }}>
-            <StreetVehicle kind="taxi" />
-          </div>
-        </div>
-        <div className="lane lane-b">
-          <div className="veh ltr" style={{ animationDelay: '-3s' }}>
-            <StreetVehicle kind="auto2" />
-          </div>
-          <div className="veh ltr" style={{ animationDelay: '-9.5s' }}>
-            <StreetVehicle kind="auto3" />
-          </div>
-        </div>
-      </section>
+      {/* 3. ROYAL GOLD & MAROON HERITAGE FRIEZE */}
+      <div className="hero-royal-frieze" aria-hidden="true">
+        <span>✦ {data.vivahLabel}</span>
+        <span>✦ {data.city.toUpperCase()} ✦</span>
+        <span>SHUBH VIVAH ✦</span>
+      </div>
 
       {/* 4. ORNATE GATE ARCHWAY, MARIGOLD PILLARS, COUNTDOWN & PALACE SKYLINE */}
       <section className="gtrack">
-        <GateCrownArch />
+        <GateCrownArch src={data.artwork.floral_gate_top} />
         <div className="gate-cols">
           <div className="gate-pillar l" aria-hidden="true" />
           <div className="gnote">
-            <div className="gn-deity-photo rv">
-              <RealPhoto
-                src={data.tradition === 'jain' ? data.artwork.deity_mahavir : data.artwork.deity_ganesh}
-                alt={data.tradition === 'jain' ? 'Bhagwan Mahavir' : 'Shri Ganesh'}
-              />
+            <div className="gn-sanctum rv">
+              <div className="gn-sanctum-halo" aria-hidden="true" />
+              <div className="gn-deity-photo">
+                <RealPhoto
+                  src={data.tradition === 'jain' ? data.artwork.deity_mahavir : data.artwork.deity_ganesh}
+                  alt={data.tradition === 'jain' ? 'Bhagwan Mahavir' : 'Shri Ganesh'}
+                  fallbackSrc={
+                    data.tradition === 'jain'
+                      ? '/assets/gulabi-patrika/deity-mahavir.jpg'
+                      : '/assets/gulabi-patrika/deity-ganesh.jpg'
+                  }
+                />
+              </div>
             </div>
             <p className="gn-shri rv" lang="hi">
               {data.mangalacharan}
@@ -931,13 +1200,24 @@ const GulabiPatrikaInner: React.FC = () => {
                 <span>SECONDS</span>
               </div>
             </div>
-            {cd.started && <p className="gn-cd-sub rv">The celebrations have begun!</p>}
+            <p className="gn-cd-sub rv">
+              {cd.started
+                ? 'The celebrations have begun!'
+                : `${fmtLongDate(data.weddingDate)} · ${data.weddingTime}`}
+            </p>
 
             <p className="gn-dest-lbl rv">THE DESTINATION</p>
             <h3 className="gn-vn rv">{data.venue}</h3>
             <p className="gn-va rv">{data.city}</p>
             <div className="gn-btns rv">
-              <a className="gp-btn" href={data.mapUrl} target="_blank" rel="noopener noreferrer">
+              <button
+                type="button"
+                className="gp-btn"
+                onClick={() => setLocationModalOpen(true)}
+              >
+                View Map &amp; Venues
+              </button>
+              <a className="gp-btn alt" href={data.mapUrl} target="_blank" rel="noopener noreferrer">
                 Get Directions
               </a>
             </div>
@@ -947,20 +1227,34 @@ const GulabiPatrikaInner: React.FC = () => {
           <div className="gate-pillar r" aria-hidden="true" />
         </div>
 
-        <div className="palace-skyline-photo">
-          <RealPhoto src={data.artwork.palace_skyline} alt="Jal Mahal Palace, Jaipur" />
+        <div className="toran-skyline-band">
+          <RealPhoto
+            src={
+              data.artwork.palace_skyline &&
+              data.artwork.palace_skyline !== '/assets/gulabi-patrika/palace-skyline.jpg'
+                ? data.artwork.palace_skyline
+                : '/assets/lotus-bloom/palace-marigold-toran.jpg'
+            }
+            alt="Palace Domes with Marigold and Jasmine Floral Toran"
+          />
         </div>
-        <div className="garland-festoon" aria-hidden="true" />
-        <div className="balustrade-bar" aria-hidden="true" />
       </section>
 
-      {/* 5. REAL PALACE WALL & 3D EVENT DECK (GUEST-FILTERED) */}
+      {/* 5. SANDSTONE FLORAL ARCH WALL & ROYAL CELEBRATIONS CARD DECK */}
       {data.events.length > 0 && (
         <section className="wall">
+          {/* Shared scalloped Mehraab arch clipPath in objectBoundingBox units */}
+          <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+            <defs>
+              <clipPath id="gp-mehraab-clip" clipPathUnits="objectBoundingBox">
+                <path d="M 0.50 0.03 Q 0.39 0.05 0.31 0.145 Q 0.18 0.155 0.15 0.28 Q 0.04 0.32 0.04 0.44 L 0.04 0.945 L 0.96 0.945 L 0.96 0.44 Q 0.96 0.32 0.85 0.28 Q 0.82 0.155 0.69 0.145 Q 0.61 0.05 0.50 0.03 Z" />
+              </clipPath>
+            </defs>
+          </svg>
           <RealPhoto src={data.artwork.palace_wall} alt="City Palace Jaipur" className="wall-photo" />
           <div className="wall-scrim" />
           <div className="wall-head rv">
-            <p lang="hi">॥ शुभ कार्यक्रम ॥</p>
+            <p lang="hi">॥ शुभ कर्मणम् ॥</p>
             <h2>Wedding Celebrations</h2>
           </div>
           <div className="ev-wrap">
@@ -990,29 +1284,196 @@ const GulabiPatrikaInner: React.FC = () => {
                     }}
                   >
                     <div className="ev-card">
+                      {/* Top Blooming Lotus Crown Crest */}
                       <div className="ev-crest" aria-hidden="true">
-                        <svg viewBox="0 0 110 48" width="110" height="48">
-                          <path d="M5 42 C28 38 40 18 55 8 C70 18 82 38 105 42 Z" fill="#fffaf0" stroke="#c9952e" strokeWidth="2.5" />
-                          <circle cx="55" cy="24" r="9" fill="#9e1633" stroke="#f2c96e" strokeWidth="2" />
+                        <svg viewBox="0 0 140 84" width="132" height="74">
+                          <g stroke="#d5a648" strokeWidth="1.2">
+                            <path d="M22 72 Q42 52 54 64 Q44 76 22 72 Z" fill="#4f8139" />
+                            <path d="M118 72 Q98 52 86 64 Q96 76 118 72 Z" fill="#4f8139" />
+                            <path d="M70 10 C55 28 53 52 70 68 C87 52 85 28 70 10 Z" fill="#d92b5e" />
+                            <path d="M48 22 C35 40 42 60 66 68 C62 48 56 32 48 22 Z" fill="#b91d4a" />
+                            <path d="M92 22 C105 40 98 60 74 68 C78 48 84 32 92 22 Z" fill="#b91d4a" />
+                            <path d="M30 40 C24 56 38 68 62 70 C52 56 42 46 30 40 Z" fill="#f1668e" />
+                            <path d="M110 40 C116 56 102 68 78 70 C88 56 98 46 110 40 Z" fill="#f1668e" />
+                            <ellipse cx="70" cy="68" rx="14" ry="5.5" fill="#f2c96e" />
+                          </g>
                         </svg>
                       </div>
+
+                      {/* Hanging Jasmine & Brass Bell Strings */}
+                      <svg className="ev-bell-string l" viewBox="0 0 32 260" aria-hidden="true">
+                        <line x1="16" y1="0" x2="16" y2="232" stroke="#c89432" strokeWidth="1.8" />
+                        {[24, 48, 72, 96, 120, 144, 168, 192].map((y, bIdx) => (
+                          <g key={y}>
+                            <circle cx="16" cy={y} r={bIdx % 2 === 0 ? 5.2 : 4.2} fill="#fffaf0" stroke="#e3b659" strokeWidth="1" />
+                            {bIdx % 2 === 1 && <circle cx="16" cy={y + 10} r="2.6" fill="#d92b5e" />}
+                          </g>
+                        ))}
+                        <path d="M8 232 Q16 218 24 232 L26 244 H6 Z" fill="#d99a32" stroke="#7d5210" strokeWidth="1" />
+                        <circle cx="16" cy="248" r="3" fill="#7d5210" />
+                      </svg>
+                      <svg className="ev-bell-string r" viewBox="0 0 32 260" aria-hidden="true">
+                        <line x1="16" y1="0" x2="16" y2="232" stroke="#c89432" strokeWidth="1.8" />
+                        {[24, 48, 72, 96, 120, 144, 168, 192].map((y, bIdx) => (
+                          <g key={y}>
+                            <circle cx="16" cy={y} r={bIdx % 2 === 0 ? 5.2 : 4.2} fill="#fffaf0" stroke="#e3b659" strokeWidth="1" />
+                            {bIdx % 2 === 1 && <circle cx="16" cy={y + 10} r="2.6" fill="#d92b5e" />}
+                          </g>
+                        ))}
+                        <path d="M8 232 Q16 218 24 232 L26 244 H6 Z" fill="#d99a32" stroke="#7d5210" strokeWidth="1" />
+                        <circle cx="16" cy="248" r="3" fill="#7d5210" />
+                      </svg>
+
+                      {/* Gold Corner Filigree (Top & Bottom) */}
+                      <svg className="ev-filigree tl" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M4 48 V10 Q4 4 10 4 H48 M11 32 C11 16 19 11 32 11 M6 20 C16 20 20 16 20 6" fill="none" stroke="#c9952e" strokeWidth="1.8" strokeLinecap="round" />
+                        <circle cx="15" cy="15" r="2.4" fill="#c9952e" />
+                        <circle cx="28" cy="11" r="1.4" fill="#c9952e" />
+                        <circle cx="11" cy="28" r="1.4" fill="#c9952e" />
+                      </svg>
+                      <svg className="ev-filigree tr" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M4 48 V10 Q4 4 10 4 H48 M11 32 C11 16 19 11 32 11 M6 20 C16 20 20 16 20 6" fill="none" stroke="#c9952e" strokeWidth="1.8" strokeLinecap="round" />
+                        <circle cx="15" cy="15" r="2.4" fill="#c9952e" />
+                        <circle cx="28" cy="11" r="1.4" fill="#c9952e" />
+                        <circle cx="11" cy="28" r="1.4" fill="#c9952e" />
+                      </svg>
+                      <svg className="ev-corner-bl" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M4 48 V10 Q4 4 10 4 H48 M11 32 C11 16 19 11 32 11 M6 20 C16 20 20 16 20 6" fill="none" stroke="#c9952e" strokeWidth="1.6" strokeLinecap="round" />
+                        <circle cx="15" cy="15" r="2" fill="#c9952e" />
+                      </svg>
+                      <svg className="ev-corner-br" viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M4 48 V10 Q4 4 10 4 H48 M11 32 C11 16 19 11 32 11 M6 20 C16 20 20 16 20 6" fill="none" stroke="#c9952e" strokeWidth="1.6" strokeLinecap="round" />
+                        <circle cx="15" cy="15" r="2" fill="#c9952e" />
+                      </svg>
+
+                      {/* Chhatri Pavilion Watermark */}
+                      <svg className="ev-watermark" viewBox="0 0 180 160" aria-hidden="true">
+                        <g fill="none" stroke="#b88220" strokeWidth="1.6">
+                          <path d="M90 12 L90 22 M70 46 Q90 16 110 46 Z" />
+                          <path d="M48 52 H132 L124 46 H56 Z" />
+                          <line x1="60" y1="52" x2="60" y2="112" />
+                          <line x1="80" y1="52" x2="80" y2="112" />
+                          <line x1="100" y1="52" x2="100" y2="112" />
+                          <line x1="120" y1="52" x2="120" y2="112" />
+                          <path d="M60 70 Q70 58 80 70 M80 70 Q90 58 100 70 M100 70 Q110 58 120 70" />
+                          <rect x="44" y="112" width="92" height="14" rx="2" />
+                          <rect x="34" y="126" width="112" height="16" rx="2" />
+                        </g>
+                      </svg>
+
+                      {/* Bottom Pink Lotus Corner Flourishes */}
+                      <svg className="ev-lotus l" viewBox="0 0 100 84" aria-hidden="true">
+                        <path d="M12 68 Q4 42 24 38 Q30 56 26 70 Z" fill="#3a7d34" stroke="#f0c868" strokeWidth="1.2" />
+                        <path d="M66 72 Q86 48 92 60 Q84 74 66 74 Z" fill="#3a7d34" stroke="#f0c868" strokeWidth="1.2" />
+                        <path d="M48 16 C36 32 34 54 48 66 C62 54 60 32 48 16 Z" fill="#e6396b" stroke="#ffd885" strokeWidth="1.4" />
+                        <path d="M30 28 C20 44 26 62 46 66 C42 48 38 36 30 28 Z" fill="#cf2556" stroke="#ffd885" strokeWidth="1.2" />
+                        <path d="M66 28 C76 44 70 62 50 66 C54 48 58 36 66 28 Z" fill="#cf2556" stroke="#ffd885" strokeWidth="1.2" />
+                        <path d="M18 44 C14 58 26 68 44 68 C36 56 28 48 18 44 Z" fill="#ff6b92" stroke="#ffd885" strokeWidth="1.1" />
+                        <path d="M78 44 C82 58 70 68 52 68 C60 56 68 48 78 44 Z" fill="#ff6b92" stroke="#ffd885" strokeWidth="1.1" />
+                        <ellipse cx="48" cy="64" rx="10" ry="5" fill="#ffd166" />
+                      </svg>
+                      <svg className="ev-lotus r" viewBox="0 0 100 84" aria-hidden="true">
+                        <path d="M12 68 Q4 42 24 38 Q30 56 26 70 Z" fill="#3a7d34" stroke="#f0c868" strokeWidth="1.2" />
+                        <path d="M66 72 Q86 48 92 60 Q84 74 66 74 Z" fill="#3a7d34" stroke="#f0c868" strokeWidth="1.2" />
+                        <path d="M48 16 C36 32 34 54 48 66 C62 54 60 32 48 16 Z" fill="#e6396b" stroke="#ffd885" strokeWidth="1.4" />
+                        <path d="M30 28 C20 44 26 62 46 66 C42 48 38 36 30 28 Z" fill="#cf2556" stroke="#ffd885" strokeWidth="1.2" />
+                        <path d="M66 28 C76 44 70 62 50 66 C54 48 58 36 66 28 Z" fill="#cf2556" stroke="#ffd885" strokeWidth="1.2" />
+                        <path d="M18 44 C14 58 26 68 44 68 C36 56 28 48 18 44 Z" fill="#ff6b92" stroke="#ffd885" strokeWidth="1.1" />
+                        <path d="M78 44 C82 58 70 68 52 68 C60 56 68 48 78 44 Z" fill="#ff6b92" stroke="#ffd885" strokeWidth="1.1" />
+                        <ellipse cx="48" cy="64" rx="10" ry="5" fill="#ffd166" />
+                      </svg>
+
+                      {/* Scalloped Mehraab Arch Photo */}
                       <div className="ev-art">
-                        <RealPhoto
-                          src={ev.image}
-                          alt={ev.name}
-                          fallbackSrc="/assets/gulabi-patrika/ev-reception.jpg"
-                        />
+                        <div className="ev-art-clip">
+                          <RealPhoto
+                            src={ev.image}
+                            alt={ev.name}
+                            fallbackSrc="/assets/gulabi-patrika/ev-reception.jpg"
+                          />
+                        </div>
+                        <svg className="ev-art-frame" viewBox="0 0 100 104" preserveAspectRatio="none" aria-hidden="true">
+                          <path
+                            d="M 50 3.1 Q 39 5.2 31 15.1 Q 18 16.1 15 29.1 Q 4 33.3 4 45.8 L 4 98.3 L 96 98.3 L 96 45.8 Q 96 33.3 85 29.1 Q 82 16.1 69 15.1 Q 61 5.2 50 3.1 Z"
+                            fill="none"
+                            stroke="#d4a13e"
+                            strokeWidth="2.6"
+                          />
+                          <path
+                            d="M 50 6.5 Q 40.5 8.5 33 17.5 Q 21 18.5 18 30.8 Q 7.5 34.8 7.5 46.5 L 7.5 95.2 L 92.5 95.2 L 92.5 46.5 Q 92.5 34.8 82 30.8 Q 79 18.5 67 17.5 Q 59.5 8.5 50 6.5 Z"
+                            fill="none"
+                            stroke="rgba(242,201,110,0.75)"
+                            strokeWidth="0.95"
+                          />
+                          <circle cx="50" cy="3.1" r="1.8" fill="#c9952e" />
+                          <circle cx="4" cy="98.3" r="1.5" fill="#c9952e" />
+                          <circle cx="96" cy="98.3" r="1.5" fill="#c9952e" />
+                        </svg>
                       </div>
+
                       <div className="ev-body">
+                        {(() => {
+                          let hh = 12;
+                          let mm = 0;
+                          const tm = (ev.time || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+                          if (tm) {
+                            hh = parseInt(tm[1], 10);
+                            mm = parseInt(tm[2], 10);
+                            const mer = (tm[3] || '').toUpperCase();
+                            if (mer === 'PM' && hh < 12) hh += 12;
+                            if (mer === 'AM' && hh === 12) hh = 0;
+                          }
+                          const evMs = new Date(`${ev.event_date}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00`).getTime();
+                          const delta = evMs - cd.nowMs;
+                          let label = '';
+                          if (!Number.isNaN(evMs)) {
+                            if (delta <= -3 * 3600e3) label = 'Celebrated';
+                            else if (delta <= 3600e3) label = 'Happening Now';
+                            else if (delta < 86400e3) {
+                              const hrs = Math.max(1, Math.floor(delta / 3600e3));
+                              label = `In ${hrs} hr${hrs > 1 ? 's' : ''}`;
+                            } else {
+                              const days = Math.ceil(delta / 86400e3);
+                              label = `In ${days} day${days > 1 ? 's' : ''}`;
+                            }
+                          }
+                          return label ? <span className="ev-timeline-badge">{label}</span> : null;
+                        })()}
+                        {ev.hindi_name && (
+                          <p className="ev-kicker" lang="hi">
+                            {ev.hindi_name}
+                          </p>
+                        )}
                         <h3 className="ev-title">{ev.name}</h3>
+                        <div className="ev-divider" aria-hidden="true">
+                          <i />
+                          <svg width="24" height="16" viewBox="0 0 24 16">
+                            <circle cx="3" cy="8" r="1.5" fill="#c9952e" />
+                            <path d="M12 1 L14 6 L19 8 L14 10 L12 15 L10 10 L5 8 L10 6 Z" fill="#c9952e" />
+                            <circle cx="21" cy="8" r="1.5" fill="#c9952e" />
+                          </svg>
+                          <i />
+                        </div>
                         <ul className="ev-meta">
                           <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                              <rect x="3" y="4" width="18" height="17" rx="2" />
+                              <path d="M3 9h18M8 2v4M16 2v4" />
+                            </svg>
                             <span>{fmtLongDate(ev.event_date)}</span>
                           </li>
                           <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                              <circle cx="12" cy="12" r="9" />
+                              <path d="M12 7v5l3 2" />
+                            </svg>
                             <span>{ev.time}</span>
                           </li>
                           <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                              <path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z" />
+                              <circle cx="12" cy="11" r="2" />
+                            </svg>
                             <a
                               className="ev-map"
                               href={ev.map_link || data.mapUrl}
@@ -1037,7 +1498,7 @@ const GulabiPatrikaInner: React.FC = () => {
                 onClick={() => setEvIdx((prev) => (prev - 1 + data.events.length) % data.events.length)}
                 aria-label="Previous event"
               >
-                ‹
+                ←
               </button>
               <div className="ev-pill">
                 <div className="ev-dots">
@@ -1061,7 +1522,7 @@ const GulabiPatrikaInner: React.FC = () => {
                 onClick={() => setEvIdx((prev) => (prev + 1) % data.events.length)}
                 aria-label="Next event"
               >
-                ›
+                →
               </button>
             </div>
           </div>
@@ -1099,6 +1560,38 @@ const GulabiPatrikaInner: React.FC = () => {
         <div className="p4-terrace" aria-hidden="true" />
       </section>
 
+      {/* 6B. OPTIONAL PRE-WEDDING / INVITATION VIDEO FILM */}
+      {data.weddingVideoUrl && (() => {
+        const ytMatch = data.weddingVideoUrl.match(
+          /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+        );
+        return (
+          <section className="gp-video-sec">
+            <div className="gp-video-wrap">
+              <p className="gp-video-kicker" lang="hi">॥ शुभ चलचित्र ॥</p>
+              <h2 className="gp-video-title">{data.weddingVideoTitle || 'Our Wedding Film'}</h2>
+              <div className="gp-video-frame">
+                {ytMatch ? (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${ytMatch[1]}?rel=0`}
+                    title={data.weddingVideoTitle || 'Wedding Video'}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video
+                    src={data.weddingVideoUrl}
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
+                )}
+              </div>
+            </div>
+          </section>
+        );
+      })()}
+
       {/* 7. MEET THE FAMILIES + HANGING BRASS LANTERNS */}
       <section className="pg5">
         <div className="p5-rod" />
@@ -1111,6 +1604,7 @@ const GulabiPatrikaInner: React.FC = () => {
             <span className="p5-t1">Meet the</span>
             <span className="p5-t2">BRIDE &amp; GROOM</span>
             <span className="p5-t3">◆ F A M I L Y ◆</span>
+            <LotusDivider className="gp-lotus-div" />
           </header>
           <HangingLantern className="p5-lantern r" />
         </div>
@@ -1128,22 +1622,59 @@ const GulabiPatrikaInner: React.FC = () => {
                 <span>Two families, one bond</span>
               </div>
               <p className="p5-unite rv">Blessed by our elders, united by love</p>
+              <LotusDivider className="gp-lotus-div dark" />
               <div className="p5-fams">
-                {data.families.map((fam) => (
-                  <div key={fam.side} className="p5-fam rv">
-                    <span className="p5-pill">{fam.badge}</span>
-                    <div className="p5-portrait-box">
-                      <div className="p5-photo">
-                        <RealPhoto
-                          src={fam.photo}
-                          alt={fam.badge}
-                          fallbackSrc="/assets/gulabi-patrika/ev-reception.jpg"
-                        />
+                {data.families.map((fam) => {
+                  const sideLabel = fam.side === 'bride' ? 'Bride' : 'Groom';
+                  return (
+                    <div key={fam.side} className="p5-fam rv">
+                      <span className="p5-pill">{fam.badge}</span>
+                      <div className="p5-portrait-box">
+                        <div className="p5-photo-arch">
+                          <div className="p5-photo">
+                            <RealPhoto
+                              src={fam.photo}
+                              alt={fam.badge}
+                              fallbackSrc="/assets/gulabi-patrika/ev-reception.jpg"
+                            />
+                          </div>
+                          <svg
+                            className="p5-photo-frame"
+                            viewBox="0 0 100 104"
+                            preserveAspectRatio="none"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M 50 3.1 Q 39 5.2 31 15.1 Q 18 16.1 15 29.1 Q 4 33.3 4 45.8 L 4 98.3 L 96 98.3 L 96 45.8 Q 96 33.3 85 29.1 Q 82 16.1 69 15.1 Q 61 5.2 50 3.1 Z"
+                              fill="none"
+                              stroke="#d4a13e"
+                              strokeWidth="2.8"
+                            />
+                          </svg>
+                        </div>
+                        <FamilyCornerDecor />
+                      </div>
+                      <div className="p5-fam-details">
+                        {fam.fatherName && (
+                          <div className="p5-parent">
+                            <strong>{fam.fatherName}</strong>
+                            <span>Father of the {sideLabel}</span>
+                          </div>
+                        )}
+                        {fam.fatherName && fam.motherName && <span className="p5-amp">&amp;</span>}
+                        {fam.motherName && (
+                          <div className="p5-parent">
+                            <strong>{fam.motherName}</strong>
+                            <span>Mother of the {sideLabel}</span>
+                          </div>
+                        )}
+                        {!fam.fatherName && !fam.motherName && (
+                          <p className="p5-fam-names">{fam.parents}</p>
+                        )}
                       </div>
                     </div>
-                    <p className="p5-fam-names">{fam.parents}</p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -1162,6 +1693,7 @@ const GulabiPatrikaInner: React.FC = () => {
           <div className="rw-stage">
             <div className="pc-head">
               <h2>Meet the {data.displayOrder === 'bride' ? 'Bride & Groom' : 'Groom & Bride'}</h2>
+              <LotusDivider className="gp-lotus-div" />
             </div>
             <div className="rw-track" ref={rwTrackRef}>
               <i className="rw-line" aria-hidden="true" />
@@ -1226,10 +1758,25 @@ const GulabiPatrikaInner: React.FC = () => {
 
       {/* 9. VELVET-CURTAINED RSVP STAGE */}
       <section className="pg6" ref={pg6Ref}>
+        <div className="p6-pil l" aria-hidden="true" />
+        <div className="p6-pil r" aria-hidden="true" />
         <div className="curtain l" aria-hidden="true" />
         <div className="curtain r" aria-hidden="true" />
+        <div className="p6-g l" aria-hidden="true">
+          <RsvpBellGarland className="p6-bell a" />
+          <RsvpBellGarland className="p6-bell b" />
+        </div>
+        <div className="p6-g r" aria-hidden="true">
+          <RsvpBellGarland className="p6-bell a" />
+          <RsvpBellGarland className="p6-bell b" />
+        </div>
         <div className="p6-fx" ref={p6FxRef} aria-hidden="true" />
         <div className="p6-arch rv">
+          <svg className="p6-finial" viewBox="0 0 60 44" aria-hidden="true">
+            <path d="M30 2 L35 16 H25 Z" fill="#f2c96e" stroke="#8b5a14" strokeWidth="1" />
+            <path d="M16 32 Q30 10 44 32 Z" fill="#d92b5e" stroke="#f2c96e" strokeWidth="1.5" />
+            <ellipse cx="30" cy="34" rx="18" ry="5" fill="#d49b2d" />
+          </svg>
           <p className="p6-k">R · S · V · P</p>
           <p className="p6-dear">
             Dear <span className="guest-name">{guestName}</span>
@@ -1329,12 +1876,86 @@ const GulabiPatrikaInner: React.FC = () => {
       <section className="pg-hawa-show rv">
         <div className="hawa-frame">
           <div className="hawa-card-box">
+            <div className="hawa-sunburst" aria-hidden="true" />
+            <div className="hawa-sheen" aria-hidden="true" />
+            <div className="hawa-sparkles" aria-hidden="true">
+              {[
+                { left: '12%', top: '24%', delay: '0s' },
+                { left: '22%', top: '14%', delay: '0.7s' },
+                { left: '36%', top: '18%', delay: '1.3s' },
+                { left: '64%', top: '16%', delay: '0.4s' },
+                { left: '78%', top: '22%', delay: '1.1s' },
+                { left: '88%', top: '32%', delay: '1.7s' },
+              ].map((sp, idx) => (
+                <i
+                  key={idx}
+                  className="hawa-spark"
+                  style={{ left: sp.left, top: sp.top, animationDelay: sp.delay }}
+                />
+              ))}
+            </div>
             <RealPhoto src={data.artwork.hawa_mahal} alt="Hawa Mahal Royal Portrait" />
           </div>
+          <CrimsonLotusSpray side="l" />
+          <CrimsonLotusSpray side="r" />
         </div>
         <div className="hawa-crest-band">
-          <span style={{ fontSize: 18 }}>❦</span>
-          <h3>HAWA MAHAL</h3>
+          <div className="hawa-crest-lotus" aria-hidden="true">
+            <svg viewBox="0 0 80 44" width="68" height="36">
+              <path d="M40 4 C31 16 31 30 40 38 C49 30 49 16 40 4 Z" fill="#d92b5e" stroke="#f2c96e" strokeWidth="1.2" />
+              <path d="M26 14 C20 24 24 34 37 38 C34 28 31 20 26 14 Z" fill="#b91d4a" stroke="#f2c96e" strokeWidth="1.1" />
+              <path d="M54 14 C60 24 56 34 43 38 C46 28 49 20 54 14 Z" fill="#b91d4a" stroke="#f2c96e" strokeWidth="1.1" />
+              <ellipse cx="40" cy="37" rx="12" ry="4" fill="#f2c96e" />
+            </svg>
+          </div>
+          <h3>HAWA MAHAL · {data.city.toUpperCase()}</h3>
+
+          {(() => {
+            const brideFam = data.families.find((f) => f.side === 'bride');
+            const groomFam = data.families.find((f) => f.side === 'groom');
+            return (
+              <div className="hawa-couple-grid">
+                <div className="hawa-person-card bride">
+                  <div className="hawa-person-avatar">
+                    <RealPhoto
+                      src={brideFam?.photo || '/assets/gulabi-patrika/family-bride.jpg'}
+                      alt={data.brideFullName}
+                    />
+                  </div>
+                  <div>
+                    <span className="hawa-person-role">The Bride · दुल्हन</span>
+                    <h4 className="hawa-person-name">{data.brideFullName}</h4>
+                    {brideFam?.parents && (
+                      <p className="hawa-person-parents">D/o {brideFam.parents}</p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="hawa-union-crest">
+                  <div className="hawa-union-amp">&amp;</div>
+                  <span className="hawa-union-meta">
+                    {fmtLongDate(data.weddingDate)}
+                  </span>
+                </div>
+
+                <div className="hawa-person-card groom">
+                  <div className="hawa-person-avatar">
+                    <RealPhoto
+                      src={groomFam?.photo || '/assets/gulabi-patrika/family-groom.jpg'}
+                      alt={data.groomFullName}
+                    />
+                  </div>
+                  <div>
+                    <span className="hawa-person-role">The Groom · दूल्हा</span>
+                    <h4 className="hawa-person-name">{data.groomFullName}</h4>
+                    {groomFam?.parents && (
+                      <p className="hawa-person-parents">S/o {groomFam.parents}</p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 
@@ -1342,6 +1963,8 @@ const GulabiPatrikaInner: React.FC = () => {
       {wishesEnabled && (
         <section className="pg7">
           <div className="p7-head rv">
+            <HangingLantern className="p7-spandrel-lamp l" />
+            <HangingLantern className="p7-spandrel-lamp r" />
             <p className="p7-hi" lang="hi">
               शुभकामनाएँ
             </p>
@@ -1350,77 +1973,106 @@ const GulabiPatrikaInner: React.FC = () => {
               Leave your blessings for {data.first} &amp; {data.second}
             </p>
           </div>
-          <div className="p7-arch">
-            <HangingLantern className="p7-lantern-top" />
-            <div className="wl">
-              <button
-                type="button"
-                className="wl-nav"
-                onClick={() => wlTrackRef.current?.scrollBy({ left: -280, behavior: 'smooth' })}
-                aria-label="Previous wish"
-              >
-                ‹
-              </button>
-              <div className="wl-track" ref={wlTrackRef}>
-                {wishes.map((w) => {
-                  const isLong = w.message.length > 110;
-                  const isExpanded = Boolean(expandedWishes[w.id]);
-                  return (
-                    <article key={w.id} className="wc">
-                      <p className={isLong && !isExpanded ? 'clamped' : ''}>{w.message}</p>
-                      {isLong && (
-                        <button
-                          type="button"
-                          className="wc-more"
-                          onClick={() =>
-                            setExpandedWishes((prev) => ({ ...prev, [w.id]: !isExpanded }))
-                          }
-                        >
-                          {isExpanded ? 'Show less' : 'Read more'}
-                        </button>
-                      )}
-                      <b>{w.guest_name}</b>
-                    </article>
-                  );
-                })}
+          <div className="p7-stage">
+            <GoldenMinaret side="l" />
+            <div className="p7-arch">
+              <HangingLantern className="p7-lantern-top" />
+              <div className="wl">
+                <button
+                  type="button"
+                  className="wl-nav"
+                  onClick={() => wlTrackRef.current?.scrollBy({ left: -280, behavior: 'smooth' })}
+                  aria-label="Previous wish"
+                >
+                  ‹
+                </button>
+                <div className="wl-track" ref={wlTrackRef}>
+                  {wishes.map((w) => {
+                    const isLong = w.message.length > 110;
+                    const isExpanded = Boolean(expandedWishes[w.id]);
+                    return (
+                      <article key={w.id} className="wc">
+                        <span className="wc-q" aria-hidden="true">“</span>
+                        <p className={isLong && !isExpanded ? 'clamped' : ''}>{w.message}</p>
+                        {isLong && (
+                          <button
+                            type="button"
+                            className="wc-more"
+                            onClick={() =>
+                              setExpandedWishes((prev) => ({ ...prev, [w.id]: !isExpanded }))
+                            }
+                          >
+                            {isExpanded ? 'Show less' : 'See more'}
+                          </button>
+                        )}
+                        <b>— {w.guest_name}</b>
+                      </article>
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  className="wl-nav"
+                  onClick={() => wlTrackRef.current?.scrollBy({ left: 280, behavior: 'smooth' })}
+                  aria-label="Next wish"
+                >
+                  ›
+                </button>
               </div>
-              <button
-                type="button"
-                className="wl-nav"
-                onClick={() => wlTrackRef.current?.scrollBy({ left: 280, behavior: 'smooth' })}
-                aria-label="Next wish"
-              >
-                ›
-              </button>
+              <div className="wf-wrap">
+                <div className="wf-palace" aria-hidden="true">
+                  <RealPhoto
+                    src={data.artwork.palace_skyline || '/assets/gulabi-patrika/palace-skyline.jpg'}
+                    alt=""
+                    fallbackSrc="/assets/gulabi-patrika/palace-skyline.jpg"
+                  />
+                </div>
+                <form className="wf" onSubmit={handleWishSubmit}>
+                  <p className="wf-h">Write your wish</p>
+                  <label>
+                    <span>Your name</span>
+                    <input
+                      required
+                      maxLength={40}
+                      placeholder="e.g. Aarav Kapoor"
+                      value={wishName}
+                      onChange={(e) => setWishName(e.target.value)}
+                    />
+                  </label>
+                  <label>
+                    <span>Your wish</span>
+                    <textarea
+                      required
+                      rows={2}
+                      placeholder="Write a blessing for the couple…"
+                      value={wishText}
+                      onChange={(e) => setWishText(e.target.value)}
+                    />
+                  </label>
+                  <button type="submit" className="wf-btn" aria-label="Send Blessing">
+                    <svg viewBox="0 0 110 96" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="gpHeartBtn" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#c92547" />
+                          <stop offset="100%" stopColor="#6b1022" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M55 88 C22 68 6 48 6 28 C6 13 18 4 32 4 C42 4 50 10 55 18 C60 10 68 4 78 4 C92 4 104 13 104 28 C104 48 88 68 55 88 Z"
+                        fill="url(#gpHeartBtn)"
+                        stroke="#f2c96e"
+                        strokeWidth="3"
+                      />
+                    </svg>
+                    <span>SEND</span>
+                  </button>
+                  <p className="wf-msg" role="status">
+                    {wishStatus}
+                  </p>
+                </form>
+              </div>
             </div>
-            <form className="wf" onSubmit={handleWishSubmit}>
-              <p className="wf-h">Write your wish</p>
-              <label>
-                <span>Your name</span>
-                <input
-                  required
-                  maxLength={40}
-                  value={wishName}
-                  onChange={(e) => setWishName(e.target.value)}
-                />
-              </label>
-              <label>
-                <span>Your wish</span>
-                <textarea
-                  required
-                  rows={2}
-                  placeholder="Write a blessing for the couple…"
-                  value={wishText}
-                  onChange={(e) => setWishText(e.target.value)}
-                />
-              </label>
-              <button type="submit" className="gp-btn" style={{ justifySelf: 'center' }}>
-                Send Blessing
-              </button>
-              <p className="wf-msg" role="status">
-                {wishStatus}
-              </p>
-            </form>
+            <GoldenMinaret side="r" />
           </div>
           <div className="colonnade-div" aria-hidden="true" />
         </section>
@@ -1450,12 +2102,35 @@ const GulabiPatrikaInner: React.FC = () => {
             </div>
           )}
 
+          <LotusDivider className="p8-orn" />
+
           <div className="rv">
-            <div className="gn-btns" style={{ marginBottom: 18 }}>
-              <a className="gp-btn" href={data.mapUrl} target="_blank" rel="noopener noreferrer">
+            <p className="p8-hi" lang="hi">
+              विवाह स्थल
+            </p>
+            <h2 className="p8-h">THE VENUE</h2>
+            <p className="p8-venue-name">{data.venue}</p>
+            <p className="p8-venue-city">{data.city}</p>
+            <p className="p8-venue-dt">
+              {fmtLongDate(data.weddingDate)} · {data.weddingTime}
+            </p>
+            <div className="gn-btns" style={{ marginTop: 12 }}>
+              <button
+                type="button"
+                className="gp-btn"
+                onClick={() => setLocationModalOpen(true)}
+              >
+                VIEW MAP &amp; CEREMONY VENUES
+              </button>
+              <a className="gp-btn alt" href={data.mapUrl} target="_blank" rel="noopener noreferrer">
                 OPEN IN GOOGLE MAPS
               </a>
             </div>
+          </div>
+
+          <LotusDivider className="p8-orn" />
+
+          <div className="rv">
             <p className="p8-script">Thank You</p>
             <p>For your love and blessings, thank you.</p>
             <p className="p8-save-lbl">SAVE THE DATE</p>
@@ -1466,6 +2141,9 @@ const GulabiPatrikaInner: React.FC = () => {
             <div className="gn-btns">
               <button type="button" className="gp-btn" onClick={downloadCalendar}>
                 ADD TO CALENDAR
+              </button>
+              <button type="button" className="gp-btn alt" onClick={shareInvitation}>
+                {inviteShared ? 'LINK COPIED ✓' : 'SHARE INVITATION'}
               </button>
               <button
                 type="button"
@@ -1480,6 +2158,8 @@ const GulabiPatrikaInner: React.FC = () => {
               </button>
             </div>
           </div>
+
+          <LotusDivider className="p8-orn" />
 
           <div className="rv">
             <p className="p8-hi" lang="hi">
@@ -1528,14 +2208,110 @@ const GulabiPatrikaInner: React.FC = () => {
         <div className="p9-crest-bar" />
       </section>
 
+      {locationModalOpen && (
+        <div
+          className="gp-rsvp"
+          onClick={(e) => e.target === e.currentTarget && setLocationModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Wedding Venue & Location"
+        >
+          <div className="gp-rsvp-card gp-loc-card">
+            <button
+              type="button"
+              className="gp-rsvp-x"
+              onClick={() => setLocationModalOpen(false)}
+              aria-label="Close"
+            >
+              ×
+            </button>
+            <p className="p6-k">V E N U E · L O C A T I O N</p>
+            <h2 style={{ margin: '0 0 2px' }}>{data.venue}</h2>
+            <p style={{ margin: '0 0 12px', fontSize: 15, color: 'var(--muted)' }}>
+              {data.city} · {fmtLongDate(data.weddingDate)} · {data.weddingTime}
+            </p>
+            <div className="gp-loc-map">
+              <iframe
+                title={`${data.venue} Map`}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                  `${data.venue}, ${data.city}`
+                )}&z=14&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+            <div className="gn-btns" style={{ marginTop: 12, marginBottom: 10 }}>
+              <button type="button" className="gp-btn alt" onClick={copyVenueAddress}>
+                {addressCopied ? 'Address Copied ✓' : 'Copy Address'}
+              </button>
+              <a className="gp-btn" href={data.mapUrl} target="_blank" rel="noopener noreferrer">
+                Open in Google Maps ↗
+              </a>
+            </div>
+            {data.events.length > 0 && (
+              <div className="gp-loc-list">
+                <p className="gp-loc-sub">CEREMONY VENUES</p>
+                {data.events.map((ev) => (
+                  <div key={ev.id} className="gp-loc-item">
+                    <div>
+                      <strong>{ev.name}</strong>
+                      <span>
+                        {fmtLongDate(ev.event_date)} · {ev.time} · {ev.venue}
+                      </span>
+                    </div>
+                    <a
+                      href={ev.map_link || data.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Map ↗
+                    </a>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {data.music.enabled && (
         <>
-          {data.music.musicUrl && <audio ref={audioRef} src={data.music.musicUrl} loop preload="auto" />}
+          {data.music.musicUrl && (
+            <audio
+              ref={audioRef}
+              src={data.music.musicUrl}
+              loop
+              preload="auto"
+              onLoadedMetadata={() => {
+                if (audioRef.current && data.music.startTime > 0 && !startAppliedRef.current) {
+                  try {
+                    audioRef.current.currentTime = data.music.startTime;
+                    startAppliedRef.current = true;
+                  } catch {
+                    // Ignore seek errors
+                  }
+                }
+              }}
+              onPlay={() => {
+                stopAmbientChime();
+                setPlaying(true);
+              }}
+              onPause={() => {
+                if (!chimeRef.current) setPlaying(false);
+              }}
+              onEnded={() => {
+                if (!chimeRef.current) setPlaying(false);
+              }}
+              onError={() => {
+                if (playing) startAmbientChime();
+              }}
+            />
+          )}
           <button
             type="button"
             className={`gp-music${playing ? ' on' : ''}${opDone ? '' : ' wait'}`}
             onClick={toggleMusic}
-            aria-label={playing ? 'Pause music' : 'Play music'}
+            aria-label={playing ? 'Pause the music' : 'Play background music'}
             aria-pressed={playing}
           >
             <svg

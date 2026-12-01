@@ -5,6 +5,11 @@ import { filterDetailsForGuest } from '../lib/templateEventFilter';
 import { InternalTemplateRenderer } from './InternalTemplateRenderer';
 import type { EventRecord, GuestRecord, RSVPData, WishRecord } from '../types/invitation';
 
+function setMetaTag(selector: string, content: string) {
+  const el = document.querySelector<HTMLMetaElement>(selector);
+  if (el) el.content = content;
+}
+
 export const GuestInvitationPage: React.FC = () => {
   const { eventId = 'XUMR1', guestId = '13W' } = useParams<{
     eventId: string;
@@ -17,23 +22,55 @@ export const GuestInvitationPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const ev = dataService.getEventByCode(eventId);
-    if (!ev) {
-      setError(`Event "${eventId}" not found.`);
-      return;
-    }
-    const g = dataService.getGuestByCode(ev.id, guestId);
-    if (!g) {
-      setError(`Guest "${guestId}" not found for ${ev.name}.`);
-      return;
-    }
+    let active = true;
+    const load = () => {
+      const ev = dataService.getEventByCode(eventId);
+      if (!ev) {
+        if (active) setError(`Event "${eventId}" not found.`);
+        return;
+      }
+      if (ev.status === 'paused') {
+        if (active) setError(`This wedding portal ("${ev.name}") is currently paused by the host.`);
+        return;
+      }
+      const g = dataService.getGuestByCode(ev.id, guestId);
+      if (!g) {
+        if (active) setError(`Guest "${guestId}" not found for ${ev.name}.`);
+        return;
+      }
 
-    const updated = dataService.markGuestViewed(g.id) || g;
-    setEvent(ev);
-    setGuest(updated);
-    setWishes(dataService.getWishesForEvent(ev.id));
-    setError(null);
-    document.title = `${ev.name} — Invitation for ${g.name}`;
+      const updated = dataService.markGuestViewed(g.id) || g;
+      if (!active) return;
+      setEvent(ev);
+      setGuest(updated);
+      setWishes(dataService.getWishesForEvent(ev.id));
+      setError(null);
+
+      const couple = `${ev.details.bride_name} & ${ev.details.groom_name}`;
+      const title = `${couple}'s Wedding — Invitation for ${g.name}`;
+      const ogImg = `${window.location.origin}/og.png?b=${encodeURIComponent(
+        ev.details.bride_name
+      )}&g=${encodeURIComponent(ev.details.groom_name)}&d=${encodeURIComponent(
+        ev.details.wedding_date
+      )}&v=${encodeURIComponent(
+        `${ev.details.venue_name}, ${ev.details.venue_city}`
+      )}&guest=${encodeURIComponent(g.name)}`;
+
+      document.title = title;
+      setMetaTag('meta[property="og:title"]', title);
+      setMetaTag('meta[name="twitter:title"]', title);
+      setMetaTag('meta[property="og:image"]', ogImg);
+      setMetaTag('meta[name="twitter:image"]', ogImg);
+    };
+
+    if (dataService.isSupabaseActive()) {
+      void dataService.syncFromSupabase().finally(load);
+    } else {
+      load();
+    }
+    return () => {
+      active = false;
+    };
   }, [eventId, guestId]);
 
   const filteredDetails = useMemo(() => {

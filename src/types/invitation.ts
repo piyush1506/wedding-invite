@@ -76,6 +76,8 @@ export interface EventDetails {
     music_url?: string;
     start_time?: number;
   };
+  wedding_video_url?: string;
+  wedding_video_title?: string;
   /** Optional overrides for real architectural/decorative artwork paths */
   artwork?: Partial<Record<
     | 'hawa_mahal'
@@ -117,6 +119,9 @@ export interface GuestRecord {
   custom_guest_id: string;
   name: string;
   mobile_number?: string;
+  sent: boolean;
+  sent_at?: string | null;
+  sent_count: number;
   viewed: boolean;
   viewed_at?: string | null;
   accepted: boolean;
@@ -136,15 +141,34 @@ export interface WishRecord {
   approved: boolean;
 }
 
+export type WeddingPlan = 'royal' | 'classic' | 'custom';
+export type WeddingStatus = 'active' | 'paused';
+
 export interface EventRecord {
   id: string;
   custom_event_id: string;
   name: string;
   pack_slug: string;
+  status: WeddingStatus;
+  payment_status?: 'paid' | 'unpaid';
+  plan: WeddingPlan;
+  host_pin: string;
+  host_email?: string;
+  created_at: string;
   function_access_mode: 'all' | 'per_guest';
   wishes_enabled: boolean;
   allow_rsvp_edit: boolean;
   details: EventDetails;
+}
+
+export interface PlatformConfig {
+  master_pin: string;
+  supabase_url?: string;
+  supabase_anon_key?: string;
+  cloudinary_cloud_name?: string;
+  cloudinary_upload_preset?: string;
+  cloudinary_folder?: string;
+  razorpay_key_id?: string;
 }
 
 export interface TemplateProps {

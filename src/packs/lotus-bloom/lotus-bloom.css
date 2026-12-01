@@ -1,0 +1,637 @@
+.lotus-bloom-root {
+  all: initial;
+  display: block;
+  --maroon: #6e1526;
+  --maroon-deep: #430a15;
+  --gold: #c89432;
+  --gold-light: #f0cc75;
+  --sand: #f6ddb1;
+  --ivory: #fdf9f0;
+  --ink: #4a2822;
+  --muted: #76574c;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --script: 'Great Vibes', cursive;
+  --disp: 'Yatra One', 'Tiro Devanagari Hindi', Georgia, serif;
+  --cinzel: 'Cinzel', Georgia, serif;
+  --hindi: 'Tiro Devanagari Hindi', serif;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #fbf4e6;
+  overflow-x: clip;
+}
+
+.lotus-bloom-root *,
+.lotus-bloom-root *:before,
+.lotus-bloom-root *:after {
+  box-sizing: border-box;
+}
+
+.lotus-bloom-root button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Music Pill */
+.lotus-bloom-root .lb-music {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #f0cc75;
+  background: linear-gradient(180deg, #9c1e36, #671020);
+  color: #ffe9b0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.lotus-bloom-root .lb-music.on {
+  animation: lb-spin 8s linear infinite;
+}
+
+@keyframes lb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 1. PALACE TORAN HERO HEADER */
+.lotus-bloom-root .lb-hero {
+  position: relative;
+  background: linear-gradient(180deg, #fffdf8 0%, #f9ebd2 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+.lotus-bloom-root .lb-hero-top {
+  position: relative;
+  z-index: 3;
+  padding: clamp(32px, 6vh, 64px) 16px 16px;
+}
+
+.lotus-bloom-root .lb-shri {
+  font-family: var(--hindi);
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  color: #a8751d;
+  margin: 0 0 6px;
+}
+
+.lotus-bloom-root .lb-hero-names {
+  margin: 0;
+  font-family: var(--script);
+  font-size: clamp(3rem, 8.5vw, 5.2rem);
+  line-height: 1.02;
+  color: var(--maroon);
+  font-weight: 400;
+  text-shadow: 0 2px 12px rgba(200, 148, 50, 0.2);
+}
+
+.lotus-bloom-root .lb-hero-sub {
+  margin: 6px 0 0;
+  font-family: var(--cinzel);
+  font-size: clamp(11px, 1.8vw, 13.5px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8f6218;
+}
+
+.lotus-bloom-root .lb-guest-pill {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: #fffdf8;
+  border: 1.5px solid #d5a94c;
+  color: var(--maroon);
+  font-style: italic;
+  font-size: 16px;
+  box-shadow: 0 6px 16px rgba(110, 21, 38, 0.1);
+}
+
+.lotus-bloom-root .lb-toran-banner {
+  position: relative;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.lotus-bloom-root .lb-toran-banner img {
+  width: 100%;
+  height: clamp(230px, 34vw, 440px);
+  object-fit: cover;
+  object-position: 50% 52%;
+  display: block;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 100%);
+}
+
+/* 2. SANDSTONE ARCH WALL + LOTUS CROWN EVENT DECK (Image 2 Reference!) */
+.lotus-bloom-root .lb-wall {
+  position: relative;
+  padding: clamp(44px, 7vh, 72px) 16px clamp(68px, 10vh, 96px);
+  background: #f3d098;
+  overflow: hidden;
+}
+
+.lotus-bloom-root .lb-wall-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lotus-bloom-root .lb-wall-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 245, 224, 0.1) 0%, rgba(74, 24, 14, 0.18) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lotus-bloom-root .lb-wall-head {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  margin: 0 auto 38px;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 30px;
+  border-radius: 999px;
+  background: rgba(253, 249, 240, 0.92);
+  border: 1.5px solid #c89432;
+  box-shadow: 0 10px 26px rgba(68, 22, 14, 0.18);
+}
+
+.lotus-bloom-root .lb-wall-head p {
+  margin: 0;
+  font-family: var(--hindi);
+  font-size: 14px;
+  color: #a8751d;
+}
+
+.lotus-bloom-root .lb-wall-head h2 {
+  margin: 0;
+  font-family: var(--script);
+  font-size: clamp(2.1rem, 4.6vw, 3rem);
+  font-weight: 400;
+  color: var(--maroon);
+  line-height: 1.05;
+}
+
+.lotus-bloom-root .lb-deck-wrap {
+  position: relative;
+  z-index: 4;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.lotus-bloom-root .lb-deck {
+  position: relative;
+  min-height: 400px;
+  display: grid;
+  perspective: 1400px;
+}
+
+.lotus-bloom-root .lb-slide {
+  grid-area: 1 / 1;
+  transition: transform 0.65s cubic-bezier(0.22, 0.78, 0.22, 1), opacity 0.55s ease, filter 0.55s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lotus-bloom-root .lb-slide[data-pos='on'] {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  z-index: 4;
+  pointer-events: auto;
+  filter: none;
+}
+
+.lotus-bloom-root .lb-slide[data-pos='next'] {
+  transform: translateX(26%) scale(0.86) rotateY(-5deg);
+  opacity: 0.85;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: blur(0.6px);
+}
+
+.lotus-bloom-root .lb-slide[data-pos='prev'] {
+  transform: translateX(-26%) scale(0.86) rotateY(5deg);
+  opacity: 0.85;
+  z-index: 2;
+  pointer-events: auto;
+  cursor: pointer;
+  filter: blur(0.6px);
+}
+
+.lotus-bloom-root .lb-slide[data-pos='offr'] {
+  transform: translateX(40%) scale(0.78);
+  opacity: 0;
+  z-index: 1;
+}
+
+.lotus-bloom-root .lb-slide[data-pos='offl'] {
+  transform: translateX(-40%) scale(0.78);
+  opacity: 0;
+  z-index: 1;
+}
+
+.lotus-bloom-root .lb-card {
+  position: relative;
+  max-width: 650px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(195px, 240px) 1fr;
+  gap: clamp(18px, 3vw, 30px);
+  align-items: center;
+  padding: 36px 30px 30px;
+  border-radius: 14px;
+  background: var(--card-bg, #fdf9f0);
+  border: 1.5px solid rgba(196, 152, 74, 0.75);
+  box-shadow:
+    inset 0 0 0 6px rgba(255, 255, 255, 0.7),
+    inset 0 0 0 7px rgba(196, 152, 74, 0.32),
+    0 24px 48px rgba(52, 18, 12, 0.3);
+  color: #4a2822;
+}
+
+.lotus-bloom-root .lb-slide[data-theme='sangeet'] .lb-card {
+  --card-bg: #f1e9f4;
+}
+
+.lotus-bloom-root .lb-slide[data-theme='haldi'] .lb-card {
+  --card-bg: #fdf6e3;
+}
+
+.lotus-bloom-root .lb-slide[data-theme='mehndi'] .lb-card {
+  --card-bg: #edf5ef;
+}
+
+/* Lotus Crest perched on top center of card */
+.lotus-bloom-root .lb-lotus-crest {
+  position: absolute;
+  left: 50%;
+  top: -36px;
+  transform: translateX(-50%);
+  width: 112px;
+  height: 66px;
+  pointer-events: none;
+  z-index: 6;
+  filter: drop-shadow(0 6px 10px rgba(68, 20, 14, 0.25));
+}
+
+/* Hanging Jasmine Gajra & Bell Strings on card left & right */
+.lotus-bloom-root .lb-bell-string {
+  position: absolute;
+  top: -12px;
+  width: 24px;
+  height: 220px;
+  pointer-events: none;
+  z-index: 5;
+  animation: lb-sway 4.2s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.lotus-bloom-root .lb-bell-string.l {
+  left: -14px;
+}
+
+.lotus-bloom-root .lb-bell-string.r {
+  right: -14px;
+  animation-delay: -2.1s;
+}
+
+@keyframes lb-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+/* Recessed Arched Niche Photo */
+.lotus-bloom-root .lb-niche {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 150px 150px 10px 10px;
+  overflow: hidden;
+  border: 2px solid #d5ab59;
+  background: #f5ead3;
+  box-shadow:
+    inset 0 8px 18px rgba(96, 56, 20, 0.16),
+    0 8px 20px rgba(70, 26, 16, 0.14);
+}
+
+.lotus-bloom-root .lb-niche img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+
+.lotus-bloom-root .lb-card-body {
+  text-align: left;
+}
+
+.lotus-bloom-root .lb-card-title {
+  margin: 0 0 8px;
+  font-family: var(--script);
+  font-size: clamp(2.2rem, 4.5vw, 3.1rem);
+  color: #6e1526;
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+.lotus-bloom-root .lb-meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: grid;
+  gap: 6px;
+  font-size: 14.5px;
+  color: #4f312b;
+}
+
+.lotus-bloom-root .lb-meta li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lotus-bloom-root .lb-meta svg {
+  color: #b0802b;
+  flex: none;
+}
+
+.lotus-bloom-root .lb-meta a {
+  color: #6e1526;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lotus-bloom-root .lb-note {
+  margin: 0;
+  font-style: italic;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #5e443d;
+}
+
+.lotus-bloom-root .lb-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.lotus-bloom-root .lb-arr {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid #d5a94c;
+  background: #fffdf8;
+  color: var(--maroon);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(40, 12, 8, 0.25);
+}
+
+.lotus-bloom-root .lb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fffdf8;
+  border: 1.5px solid #d5a94c;
+  box-shadow: 0 4px 12px rgba(40, 12, 8, 0.22);
+}
+
+.lotus-bloom-root .lb-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.lotus-bloom-root .lb-dots button {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  border: 0;
+  background: rgba(110, 21, 38, 0.25);
+  cursor: pointer;
+  padding: 0;
+}
+
+.lotus-bloom-root .lb-dots button[aria-current='true'] {
+  background: var(--maroon);
+  width: 10px;
+  height: 10px;
+}
+
+.lotus-bloom-root .lb-count {
+  font-family: var(--cinzel);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--maroon);
+  border-left: 1px solid rgba(110, 21, 38, 0.25);
+  padding-left: 10px;
+}
+
+/* 3. COUNTDOWN, VENUE, FAMILIES & RSVP/WISHES SECTIONS */
+.lotus-bloom-root .lb-band {
+  padding: clamp(46px, 7vh, 76px) 16px;
+  text-align: center;
+  background: linear-gradient(180deg, #fffcf6 0%, #f6ead4 100%);
+  border-top: 3px solid #d5a94c;
+}
+
+.lotus-bloom-root .lb-band.alt {
+  background: linear-gradient(180deg, #5d0e1e 0%, #410814 100%);
+  color: #fff6e0;
+}
+
+.lotus-bloom-root .lb-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  display: grid;
+  gap: 18px;
+}
+
+.lotus-bloom-root .lb-sec-h {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--maroon);
+}
+
+.lotus-bloom-root .lb-band.alt .lb-sec-h {
+  color: #ffe8ad;
+}
+
+.lotus-bloom-root .lb-cd-tiles {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lotus-bloom-root .lb-cd-tile {
+  min-width: 74px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1.5px solid #d5a94c;
+  box-shadow: 0 8px 18px rgba(90, 30, 20, 0.1);
+}
+
+.lotus-bloom-root .lb-cd-tile b {
+  display: block;
+  font-family: var(--cinzel);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--maroon);
+}
+
+.lotus-bloom-root .lb-cd-tile span {
+  display: block;
+  font-family: var(--cinzel);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.lotus-bloom-root .lb-fams {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.lotus-bloom-root .lb-fam-card {
+  padding: 20px;
+  border-radius: 18px;
+  background: #fffdf8;
+  color: var(--ink);
+  border: 2px solid #d5a94c;
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.lotus-bloom-root .lb-fam-card img {
+  width: 130px;
+  height: 165px;
+  border-radius: 100px 100px 10px 10px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 2.5px solid #d5a94c;
+}
+
+.lotus-bloom-root .lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 26px;
+  border-radius: 999px;
+  border: 1.5px solid #d5a94c;
+  background: linear-gradient(180deg, #961b33, #681020);
+  color: #fff6e0;
+  text-decoration: none;
+  font-family: var(--cinzel);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lotus-bloom-root .lb-btn.gold {
+  background: linear-gradient(180deg, #f6d97e, #c89432);
+  color: #4a1019;
+}
+
+.lotus-bloom-root .lb-wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+
+.lotus-bloom-root .lb-wish {
+  padding: 16px;
+  border-radius: 14px;
+  background: #fffdf8;
+  color: var(--ink);
+  border: 1.5px solid #d5a94c;
+}
+
+.lotus-bloom-root .lb-wish p {
+  margin: 0 0 6px;
+  font-style: italic;
+}
+
+.lotus-bloom-root .lb-wish b {
+  color: var(--maroon);
+  font-family: var(--cinzel);
+  font-size: 12px;
+}
+
+.lotus-bloom-root .lb-form {
+  max-width: 480px;
+  width: 100%;
+  margin: 8px auto 0;
+  display: grid;
+  gap: 10px;
+}
+
+.lotus-bloom-root .lb-form input,
+.lotus-bloom-root .lb-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #d5a94c;
+  background: #fffdf8;
+  font: inherit;
+  color: var(--ink);
+}
+
+@media (max-width: 720px) {
+  .lotus-bloom-root .lb-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 38px 20px 26px;
+  }
+  .lotus-bloom-root .lb-card-body {
+    text-align: center;
+  }
+  .lotus-bloom-root .lb-meta li {
+    justify-content: center;
+  }
+  .lotus-bloom-root .lb-niche {
+    max-width: 210px;
+    margin: 0 auto;
+  }
+  .lotus-bloom-root .lb-bell-string {
+    display: none;
+  }
+}

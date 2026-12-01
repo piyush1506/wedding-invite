@@ -6,6 +6,8 @@ export interface NormalizedPackData {
   second: string;
   bride: string;
   groom: string;
+  brideFullName: string;
+  groomFullName: string;
   displayOrder: 'bride' | 'groom';
   tradition: 'jain' | 'hindu';
   mangalacharan: string;
@@ -28,6 +30,8 @@ export interface NormalizedPackData {
   families: Array<{
     side: 'bride' | 'groom';
     badge: string;
+    fatherName: string;
+    motherName: string;
     parents: string;
     photo: string;
     members: Array<{ name: string; relation?: string }>;
@@ -35,6 +39,8 @@ export interface NormalizedPackData {
   events: EventDetails['events'];
   contacts: EventDetails['contacts'];
   music: { enabled: boolean; musicUrl: string; startTime: number };
+  weddingVideoUrl?: string;
+  weddingVideoTitle?: string;
   artwork: NonNullable<EventDetails['artwork']>;
 }
 
@@ -66,8 +72,8 @@ export const GulabiPatrikaProvider: React.FC<
   const { eventDetails } = props;
 
   const data = useMemo<NormalizedPackData>(() => {
-    const bride = eventDetails.bride_name || 'Ishu';
-    const groom = eventDetails.groom_name || 'Manas';
+    const bride = eventDetails.bride_name || 'Ananya';
+    const groom = eventDetails.groom_name || 'Kabir';
     const displayOrder = eventDetails.display_order || 'bride';
     const [first, second] = displayOrder === 'bride' ? [bride, groom] : [groom, bride];
     const tradition = eventDetails.tradition || 'jain';
@@ -75,6 +81,8 @@ export const GulabiPatrikaProvider: React.FC<
     const brideFam = {
       side: 'bride' as const,
       badge: "THE BRIDE'S FAMILY",
+      fatherName: eventDetails.bride_family?.father_name || '',
+      motherName: eventDetails.bride_family?.mother_name || '',
       parents: [eventDetails.bride_family?.father_name, eventDetails.bride_family?.mother_name]
         .filter(Boolean)
         .join(' & '),
@@ -85,6 +93,8 @@ export const GulabiPatrikaProvider: React.FC<
     const groomFam = {
       side: 'groom' as const,
       badge: "THE GROOM'S FAMILY",
+      fatherName: eventDetails.groom_family?.father_name || '',
+      motherName: eventDetails.groom_family?.mother_name || '',
       parents: [eventDetails.groom_family?.father_name, eventDetails.groom_family?.mother_name]
         .filter(Boolean)
         .join(' & '),
@@ -97,6 +107,8 @@ export const GulabiPatrikaProvider: React.FC<
       second,
       bride,
       groom,
+      brideFullName: eventDetails.bride_full_name || bride,
+      groomFullName: eventDetails.groom_full_name || groom,
       displayOrder,
       tradition,
       mangalacharan:
@@ -138,6 +150,8 @@ export const GulabiPatrikaProvider: React.FC<
         musicUrl: eventDetails.music?.music_url || '/assets/gulabi-patrika/wedding-music.mp3',
         startTime: eventDetails.music?.start_time || 0,
       },
+      weddingVideoUrl: eventDetails.wedding_video_url || '',
+      weddingVideoTitle: eventDetails.wedding_video_title || 'Our Wedding Film',
       artwork: {
         hawa_mahal: eventDetails.artwork?.hawa_mahal || '/assets/gulabi-patrika/hawa-mahal.png',
         hero_sky: eventDetails.artwork?.hero_sky || '/assets/gulabi-patrika/hero-sky.jpg',
@@ -148,7 +162,8 @@ export const GulabiPatrikaProvider: React.FC<
           eventDetails.artwork?.deity_ganesh || '/assets/gulabi-patrika/deity-ganesh.jpg',
         palace_skyline:
           eventDetails.artwork?.palace_skyline || '/assets/gulabi-patrika/palace-skyline.jpg',
-        palace_wall: eventDetails.artwork?.palace_wall || '/assets/gulabi-patrika/palace-wall.jpg',
+        palace_wall:
+          eventDetails.artwork?.palace_wall || '/assets/lotus-bloom/sandstone-floral-wall.jpg',
         patrika_gate:
           eventDetails.artwork?.patrika_gate || '/assets/gulabi-patrika/patrika-gate.jpg',
         family_arch: eventDetails.artwork?.family_arch || '/assets/gulabi-patrika/family-arch.jpg',
